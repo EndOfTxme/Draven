@@ -16,7 +16,9 @@
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/gallery.css">
   <script src="js/carousel-controls.js" defer></script>
+  <script src="js/gallery-scroll.js" defer></script>
   <script src="js/search-panel.js" defer></script>
 </head>
 
@@ -24,13 +26,13 @@
 
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Shapes reused on this page (pointed arches that stretch to fit their box) -->
+  <!-- Rectangular placeholders reused on this page. -->
   <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
     <symbol class="arch-shape" id="arch-card" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <path d="M0 46C0 25.3 26 17.5 50 0c24 17.5 50 25.3 50 46v54H0z" />
+      <path d="M0 0H100V100H0Z" />
     </symbol>
     <symbol class="arch-shape" id="arch-tall" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <path d="M0 36C0 19.8 26 13.7 50 0c24 13.7 50 19.8 50 36v64H0z" />
+      <path d="M0 0H100V100H0Z" />
     </symbol>
   </svg>
 
@@ -208,8 +210,8 @@
             </ul>
           </div>
           <nav class="carousel-nav" aria-label="Featured products: previous or next">
-            <a class="carousel-nav__arrow carousel-nav__arrow--prev" href="#card-1" aria-label="Previous product"></a>
-            <a class="carousel-nav__arrow carousel-nav__arrow--next" href="#card-5" aria-label="Next product"></a>
+            <a class="carousel-nav__arrow carousel-nav__arrow--prev" href="#card-1" aria-label="Previous product"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6 8 12l8 6" /></svg></a>
+            <a class="carousel-nav__arrow carousel-nav__arrow--next" href="#card-5" aria-label="Next product"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6 8 6-8 6" /></svg></a>
           </nav>
         </div>
 
@@ -217,55 +219,36 @@
     </section>
 
 
-    <!-- ======================= STOREFRONT: ROOM VIEW + COLLECTION ======================= -->
-    <section class="storefront container" aria-label="Storefront">
-      <div class="storefront__grid">
-
-        <!-- Room view -->
-        <figure class="room">
-          <img src="assets/room-view.svg" alt="Illustration of a gallery room with framed pieces on the back wall" width="712" height="334">
-        </figure>
-
-        <!-- Collection -->
-        <section class="panel collection" aria-labelledby="collection-title">
-          <h2 class="section-title collection__title" id="collection-title">Lorem ipsum</h2>
-
-          <div class="carousel" id="collection-carousel" role="region" aria-label="Collection">
-            <ul class="carousel__track">
-              <li class="carousel__item" id="tile-1">
-                <a class="tile" href="product.html" aria-label="Collection item 1">
-                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
-                </a>
-              </li>
-              <li class="carousel__item" id="tile-2">
-                <a class="tile" href="product.html" aria-label="Collection item 2">
-                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
-                </a>
-              </li>
-              <li class="carousel__item" id="tile-3">
-                <a class="tile" href="product.html" aria-label="Collection item 3">
-                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
-                </a>
-              </li>
-              <li class="carousel__item" id="tile-4">
-                <a class="tile" href="product.html" aria-label="Collection item 4">
-                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
-                </a>
-              </li>
-              <li class="carousel__item" id="tile-5">
-                <a class="tile" href="product.html" aria-label="Collection item 5">
-                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
-                </a>
-              </li>
-            </ul>
+    <!-- ======================= GALLERY: ROOM + ART STRIP ======================= -->
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-sticky">
+        <h2 class="section-title" id="gallery-title">Gallery</h2>
+        <div class="gallery-window" aria-label="Gallery room and artwork carousel">
+          <div class="gallery-strip" id="gallery-strip">
+            <div class="gallery-room" aria-label="Gallery room">
+              <img class="room-template" src="assets/room-view.svg" alt="Gallery room with four placeholder frames">
+              <a class="room-hotspot room-hotspot--one" href="product.html" aria-label="View product: placeholder artwork 1"></a>
+              <a class="room-hotspot room-hotspot--two" href="product.html" aria-label="View product: placeholder artwork 2"></a>
+              <a class="room-hotspot room-hotspot--three" href="product.html" aria-label="View product: placeholder artwork 3"></a>
+              <a class="room-hotspot room-hotspot--four" href="product.html" aria-label="View product: placeholder artwork 4"></a>
+            </div>
+            <div class="gallery-panel" aria-label="More gallery artwork">
+              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 1"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 2"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 3"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 4"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 5"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 6"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 7"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 8"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+            </div>
           </div>
-
-          <nav class="carousel-nav carousel-nav--end" aria-label="Collection: previous or next">
-            <a class="carousel-nav__arrow carousel-nav__arrow--prev" href="#tile-1" aria-label="Previous item"></a>
-            <a class="carousel-nav__arrow carousel-nav__arrow--next" href="#tile-5" aria-label="Next item"></a>
-          </nav>
-        </section>
-
+        </div>
+        <div class="gallery-controls">
+          <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-bar"></span></div>
+          <button class="carousel-arrow" id="gallery-prev" aria-label="Previous artwork"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6 8 12l8 6" /></svg></button>
+          <button class="carousel-arrow" id="gallery-next" aria-label="Next artwork"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6 8 6-8 6" /></svg></button>
+        </div>
       </div>
     </section>
 

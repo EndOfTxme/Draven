@@ -1,0 +1,191 @@
+/* Full-height horizontal gallery, based on the gallery in draven 2.0. */
+.gallery-section {
+  height: 300vh;
+  background: #280b0f;
+}
+
+.gallery-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 78px 0 24px;
+  overflow: hidden;
+}
+
+.gallery-sticky > .section-title {
+  flex: none;
+  margin: 0 0 16px;
+  padding-inline: var(--gutter);
+  color: var(--camel);
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+}
+
+.gallery-window {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: #280b0f;
+}
+
+.gallery-strip {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.gallery-room {
+  position: relative;
+  flex: none;
+  height: 100%;
+  aspect-ratio: 712 / 333.5;
+  overflow: hidden;
+}
+
+.room-template {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.room-hotspot {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  cursor: pointer;
+}
+
+.room-hotspot:focus-visible,
+.gallery-item:focus-visible {
+  outline: 2px solid var(--camel-light);
+  outline-offset: 3px;
+  z-index: 3;
+}
+
+.room-hotspot--one { left: 18.2%; top: 17.9%; width: 31.6%; height: 47.7%; }
+.room-hotspot--two { left: 52.7%; top: 6.5%; width: 25.9%; height: 48.2%; clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); }
+.room-hotspot--three { left: 52.9%; top: 39.8%; width: 25.8%; height: 39%; }
+.room-hotspot--four { left: 21.7%; top: 41.6%; width: 25.9%; height: 48.2%; clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); }
+
+.room-ceiling,
+.room-floor,
+.room-wall-left,
+.room-wall-right {
+  position: absolute;
+  inset: 0;
+}
+
+.room-ceiling,
+.room-floor {
+  background: var(--roast-deep);
+}
+
+.room-ceiling { clip-path: polygon(0 0,100% 0,83% 12%,17% 12%); }
+.room-floor { clip-path: polygon(17% 83%,83% 83%,100% 100%,0 100%); }
+.room-wall-left,
+.room-wall-right { background: var(--tamarind); }
+.room-wall-left { clip-path: polygon(0 0,17% 12%,17% 83%,0 100%); }
+.room-wall-right { clip-path: polygon(100% 0,100% 100%,83% 83%,83% 12%); }
+
+.room-wall-back {
+  position: absolute;
+  z-index: 1;
+  inset: 12% 17% 17%;
+  background: var(--tamarind);
+}
+
+.wall-frame {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  --arch-fill: transparent;
+  --arch-stroke: var(--line);
+  cursor: pointer;
+}
+
+.wall-frame:focus-visible,
+.gallery-item:focus-visible {
+  outline: 2px solid var(--camel-light);
+  outline-offset: 3px;
+  z-index: 3;
+}
+
+.wall-frame img,
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame-rect { border: 3px solid var(--line); box-shadow: 0 6px 16px rgb(0 0 0 / .4); }
+.frame-diamond { clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); }
+.frame-1 { left: 2%; top: 8%; width: 48%; height: 68%; }
+.frame-2 { left: 54%; top: 39%; width: 39%; height: 55%; }
+.frame-3 { left: 7%; top: 42%; z-index: 2; width: 39%; height: 68%; }
+.frame-4 { left: 54%; top: -8%; z-index: 2; width: 39%; height: 68%; }
+
+.gallery-panel {
+  display: flex;
+  flex: none;
+  gap: clamp(16px, 2.2vw, 28px);
+  padding: clamp(16px, 2vw, 28px);
+  background: var(--tamarind);
+}
+
+.gallery-item {
+  display: block;
+  --arch-fill: transparent;
+  --arch-stroke: var(--line);
+  flex: 0 0 28vw;
+  min-width: 180px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--roast-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.gallery-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  padding: 14px var(--gutter) 0;
+}
+
+.gallery-progress { flex: 1; height: 2px; background: var(--line); }
+#gallery-progress-bar { display: block; width: 0; height: 100%; background: var(--camel); }
+
+.gallery-controls .carousel-arrow {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  color: var(--camel);
+  font: 400 2rem/1 var(--font-body);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.gallery-controls .carousel-arrow:hover { background: var(--rubine); }
+.gallery-controls .carousel-arrow:focus-visible { outline: 2px solid var(--camel); outline-offset: 3px; }
+
+@media (max-width: 719px) {
+  .gallery-sticky { padding-top: 70px; }
+  .gallery-item { flex-basis: 60vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-strip { will-change: auto; }
+}

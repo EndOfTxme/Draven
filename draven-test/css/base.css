@@ -1037,6 +1037,10 @@ body.search-open {
   background: var(--roast-deep);
 }
 
+body.page-home .legal--bar {
+  background: #280b0f;
+}
+
 /* Footer pages that only show the copyright (product page) */
 .site-footer--legal-only {
   margin-top: var(--section-gap);

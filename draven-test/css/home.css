@@ -2,6 +2,15 @@
    Draven - home page
    ========================================================================== */
 
+body.page-home {
+  background: #280b0f;
+}
+
+body.page-home .site-header,
+body.page-home .site-footer {
+  background: #280b0f;
+}
+
 
 /* ==========================================================================
    Featured: the big card on the left, the product carousel on the right
@@ -289,15 +298,143 @@
 
 
 
-/* Keep the homepage carousel chevrons centered inside all four circular buttons. */
-.carousel-nav .carousel-nav__arrow--prev::before,
-.carousel-nav .carousel-nav__arrow--prev:hover::before {
-  transform: rotate(135deg);
+/* Use one centered circular-arrow treatment for both home carousels. */
+body.page-home .carousel-nav {
+  gap: 14px;
 }
 
-.carousel-nav .carousel-nav__arrow--next::before,
-.carousel-nav .carousel-nav__arrow--next:hover::before {
-  transform: rotate(-45deg);
+body.page-home .carousel-nav .carousel-nav__arrow,
+body.page-home .gallery-controls .carousel-arrow {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  color: var(--camel);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+body.page-home .carousel-nav .carousel-nav__arrow::before {
+  content: none;
+}
+
+body.page-home .carousel-arrow-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--camel);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.page-home .carousel-nav .carousel-nav__arrow:hover,
+body.page-home .gallery-controls .carousel-arrow:hover {
+  background: rgb(109 58 60 / 0.5);
+  border-color: var(--camel);
+}
+
+body.page-home .carousel-nav .carousel-nav__arrow:focus-visible,
+body.page-home .gallery-controls .carousel-arrow:focus-visible {
+  outline: 2px solid var(--camel);
+  outline-offset: 3px;
+}
+
+/* Unified gallery frame: room and collection remain side by side. */
+.storefront__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  min-height: clamp(320px, 52vh, 560px);
+  margin-inline: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+}
+
+.storefront .room {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border-right: 1px solid var(--line);
+}
+
+.storefront .room img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.storefront .collection {
+  position: relative;
+  width: 100%;
+  align-content: center;
+  gap: 8px;
+  padding: clamp(12px, 1.8vw, 22px);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 0;
+  min-height: 0;
+}
+
+.storefront .collection::before {
+  display: none;
+}
+
+#collection-carousel .carousel__item {
+  width: clamp(130px, 17vw, 190px);
+}
+
+#collection-carousel {
+  scrollbar-width: none;
+}
+
+#collection-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.storefront .collection .carousel-nav {
+  margin-top: 2px;
+}
+
+.storefront .carousel-nav a {
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 1099px) {
+  .storefront__grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .storefront .room {
+    aspect-ratio: 712 / 334;
+  }
+
+  .storefront .collection {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 719px) {
+  .storefront__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #collection-carousel .carousel__item {
+    width: min(145px, 40vw);
+  }
 }
 
 
