@@ -40,7 +40,7 @@
       <ul class="cart-drawer__items" data-cart-items></ul>
       <div class="cart-drawer__empty" data-cart-empty hidden>Your cart is empty.</div>
       <footer class="cart-drawer__footer">
-        <div class="cart-drawer__subtotal"><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></div>
+        <div class="cart-drawer__subtotal"><span>Subtotal</span><strong data-cart-subtotal>₱0.00</strong></div>
         <a class="btn btn--primary btn--block cart-drawer__checkout" data-cart-checkout href="checkout.html">Continue to checkout</a>
         <a class="cart-drawer__continue" href="product.html">Continue shopping</a>
       </footer>
@@ -52,7 +52,7 @@
   const emptyMessage = overlay.querySelector("[data-cart-empty]");
   const subtotalNode = overlay.querySelector("[data-cart-subtotal]");
   const checkoutLink = overlay.querySelector("[data-cart-checkout]");
-  const formatPrice = (amount) => `$${(amount / 100).toFixed(2)}`;
+  const formatPrice = (amount) => `₱${(amount / 100).toFixed(2)}`;
 
   const save = () => {
     localStorage.setItem(storageKey, JSON.stringify(items));

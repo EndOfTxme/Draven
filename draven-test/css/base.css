@@ -239,7 +239,7 @@ button {
 .site-header__inner {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
   min-height: var(--header-h);
@@ -256,8 +256,9 @@ button {
 }
 
 .site-header .logo {
-  justify-self: center;
-  padding: 10px 8px 2px;
+  justify-self: start;
+  padding: 6px 0 2px;
+  font-size: clamp(2rem, 3.2vw, 3rem);
 }
 
 /* ---- Menu (hamburger) ---------------------------------------------------- */
@@ -468,9 +469,7 @@ button {
     transform: translateY(-11px) rotate(-45deg);
   }
 
-  .site-header .logo {
-    font-size: 2.6rem;
-  }
+  .site-header .logo { font-size: 2.2rem; }
 
   .search {
     width: 46px;
@@ -553,15 +552,12 @@ button {
 /* Very narrow phones: slightly smaller header controls so everything fits */
 @media (max-width: 399px) {
   .site-header__inner {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 6px;
   }
 
-  .site-header .logo {
-    font-size: 2.3rem;
-  }
+  .site-header .logo { font-size: 1.9rem; }
 
-  .menu__button,
   .cart-link,
   .search {
     width: 42px;

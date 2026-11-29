@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/gallery.css">
   <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/quick-view.css">
+  <script src="js/products.js" defer></script>
   <script src="js/carousel-controls.js" defer></script>
   <script src="js/gallery-scroll.js" defer></script>
   <script src="js/search-panel.js" defer></script>
@@ -44,17 +45,6 @@
   <!-- ======================= HEADER ======================= -->
   <header class="site-header">
     <div class="site-header__inner">
-
-      <details class="menu">
-        <summary class="menu__button" aria-label="Menu">
-          <span class="menu__bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        </summary>
-        <nav class="menu__panel" aria-label="Main">
-          <a href="home.html" aria-current="page">Home</a>
-          <a href="product.html">Product</a>
-          <a href="checkout.html">Checkout</a>
-        </nav>
-      </details>
 
       <a class="logo" href="home.html" aria-label="Draven, home">Draven</a>
 
@@ -95,6 +85,7 @@
       <div class="search-panel__tabs" role="tablist" aria-label="Clothing categories">
         <button class="search-panel__tab is-active" type="button" role="tab" aria-selected="true" data-category="all">All</button>
         <button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="tops">Tops</button>
+        <button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="dresses">Dresses</button>
         <button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="bottoms">Bottoms</button>
         <button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="accessories">Accessories</button>
       </div>
@@ -113,6 +104,12 @@
       </div>
       <div class="search-panel__results" aria-live="polite" hidden>
         <h3 class="search-panel__result-heading">Results</h3>
+        <a class="search-result" href="product.html?id=nocturne-dress" data-category="dresses" data-search="nocturne dress black lace fitted bodice floor length gothic">
+          <span class="search-result__image" aria-hidden="true"></span><span><strong>Nocturne Dress</strong><small>Dress · ₱2,499</small></span>
+        </a>
+        <a class="search-result" href="product.html?id=raven-corset-top" data-category="tops" data-search="raven corset top structured black satin steel boning silver hook eye waist jeans skirts">
+          <span class="search-result__image" aria-hidden="true"></span><span><strong>Raven Corset Top</strong><small>Top · ₱1,499</small></span>
+        </a>
         <a class="search-result" href="product.html" data-category="tops" data-search="lorem ipsum shirt gothic top">
           <span class="search-result__image" aria-hidden="true"></span><span><strong>Lorem Ipsum Shirt</strong><small>Top · Lorem ipsum dolor sit amet</small></span>
         </a>
@@ -143,9 +140,11 @@
           <h1 class="section-title" id="featured-title">Featured</h1>
 
           <article class="panel featured-card">
-            <div class="featured-card__media placeholder-media" role="img" aria-label="Featured product image (placeholder)"></div>
-            <p class="featured-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            <a class="btn featured-card__button" href="product.html" data-quick-view data-product-id="featured-item" data-product-name="Featured item">View product</a>
+            <div class="featured-card__media placeholder-media" role="img" aria-label="Nocturne Dress image placeholder"></div>
+            <h2 class="featured-card__name">Nocturne Dress</h2>
+            <p class="featured-card__price">₱2,499</p>
+            <p class="featured-card__text">Midnight-black lace over a fitted bodice, with a floor-length skirt that moves like smoke. Corset-style lacing at the back and delicate bell sleeves.</p>
+            <a class="btn featured-card__button" href="product.html?id=nocturne-dress" data-quick-view data-product-id="nocturne-dress" data-product-name="Nocturne Dress" data-product-price="249900">View product</a>
           </article>
         </div>
 
@@ -162,8 +161,9 @@
                   <div class="product-card__media">
                     <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-card" /></svg>
                   </div>
-                  <h3 class="product-card__title"><a class="stretched-link" href="product.html" data-quick-view data-product-id="featured-1">Lorem ipsum dolor sit amet,</a></h3>
-                  <p class="product-card__text">consectetur adipiscing elit.</p>
+                  <h3 class="product-card__title"><a class="stretched-link" href="product.html?id=raven-corset-top" data-quick-view data-product-id="raven-corset-top" data-product-name="Raven Corset Top" data-product-price="149900">Raven Corset Top</a></h3>
+                  <p class="product-card__price">₱1,499</p>
+                  <p class="product-card__text">Structured black satin with steel boning and silver hook-and-eye closure.</p>
                   <span class="product-card__cta" aria-hidden="true">View product</span>
                 </article>
               </li>
@@ -279,6 +279,7 @@
       <div class="quick-view__details">
         <p class="quick-view__eyebrow">Quick view</p>
         <h2 class="quick-view__title" id="quick-view-title">Lorem ipsum</h2>
+        <p class="quick-view__price" data-quick-view-price>₱0</p>
         <p class="quick-view__description" data-quick-view-description>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         <fieldset class="quick-view__group">
           <legend>Size</legend>
@@ -303,7 +304,7 @@
         </fieldset>
         <div class="quick-view__actions">
           <button class="btn btn--primary btn--block" type="button" data-add-to-cart>Add to cart</button>
-          <a class="btn btn--block" href="product.html">View full details</a>
+          <a class="btn btn--block" href="product.html" data-quick-view-full>View full details</a>
         </div>
         <p class="cart-feedback" data-cart-feedback role="status" aria-live="polite"></p>
       </div>

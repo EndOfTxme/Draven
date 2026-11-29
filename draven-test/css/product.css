@@ -190,6 +190,12 @@
   line-height: 1.5;
 }
 
+.details__price {
+  margin: -10px 0 0;
+  color: var(--camel);
+  font-size: 1.25rem;
+}
+
 /* ---- Size and color options --------------------------------------------- */
 .options {
   display: grid;
