@@ -16,7 +16,9 @@
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/cart.css">
   <script src="js/search-panel.js" defer></script>
+  <script src="js/cart.js" defer></script>
 </head>
 
 <body class="page-checkout">
@@ -50,12 +52,13 @@
           <span class="search__trigger-text">Search</span>
         </button>
 
-        <a class="cart-link" href="checkout.html" aria-label="Cart">
+        <a class="cart-link" href="#cart" aria-label="View cart" aria-haspopup="dialog" aria-controls="cart-overlay" aria-expanded="false">
           <svg viewBox="0 0 43.68 36.65" aria-hidden="true" focusable="false">
             <path d="M41.6921 2 39.1976 24.7626a2.5 2.5 0 0 1-2.4881 2.7821H19.0095a2.5 2.5 0 0 1-2.4289-1.8716L11.1624 3.4715A2.5 2.5 0 0 0 9.2335 2H0" fill="none" stroke="currentColor" stroke-width="4" />
             <ellipse cx="20.1736" cy="33.7637" rx="2.69" ry="2.89" fill="currentColor" />
             <ellipse cx="36.3125" cy="33.7637" rx="2.69" ry="2.89" fill="currentColor" />
           </svg>
+          <span class="cart-link__count" data-cart-count hidden aria-hidden="true">0</span>
         </a>
       </div>
 
@@ -97,10 +100,7 @@
         </summary>
 
         <div class="summary__content">
-          <ul class="summary__items">
-            <li><span>Lorem ipsum &times; 1</span><span>$0.00</span></li>
-            <li><span>Lorem ipsum &times; 1</span><span>$0.00</span></li>
-          </ul>
+          <ul class="summary__items" data-cart-summary-items></ul>
           <dl class="summary__totals">
             <div><dt>Subtotal</dt><dd>$0.00</dd></div>
             <div><dt>Shipping</dt><dd>$0.00</dd></div>

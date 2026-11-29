@@ -34,12 +34,12 @@ body.page-home .site-footer {
 /* ---- Featured card ------------------------------------------------------- */
 .featured-card {
   display: grid;
-  gap: 20px;
-  padding: clamp(24px, 3vw, 32px);
+  gap: clamp(20px, 2vw, 26px);
+  padding: clamp(28px, 3.4vw, 38px);
 }
 
 .featured-card__media {
-  aspect-ratio: 597 / 196;
+  aspect-ratio: 597 / 230;
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
@@ -71,7 +71,7 @@ body.page-home .site-footer {
 }
 
 #featured-carousel .carousel__item {
-  width: clamp(200px, 17vw, 230px);
+  width: clamp(250px, 22vw, 320px);
 }
 
 /* ---- Product card -------------------------------------------------------- */

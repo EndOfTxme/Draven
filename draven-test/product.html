@@ -16,8 +16,10 @@
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/cart.css">
   <script src="js/carousel-controls.js" defer></script>
   <script src="js/search-panel.js" defer></script>
+  <script src="js/cart.js" defer></script>
 </head>
 
 <body class="page-product">
@@ -61,12 +63,13 @@
           <span class="search__trigger-text">Search</span>
         </button>
 
-        <a class="cart-link" href="checkout.html" aria-label="Cart">
+        <a class="cart-link" href="#cart" aria-label="View cart" aria-haspopup="dialog" aria-controls="cart-overlay" aria-expanded="false">
           <svg viewBox="0 0 43.68 36.65" aria-hidden="true" focusable="false">
             <path d="M41.6921 2 39.1976 24.7626a2.5 2.5 0 0 1-2.4881 2.7821H19.0095a2.5 2.5 0 0 1-2.4289-1.8716L11.1624 3.4715A2.5 2.5 0 0 0 9.2335 2H0" fill="none" stroke="currentColor" stroke-width="4" />
             <ellipse cx="20.1736" cy="33.7637" rx="2.69" ry="2.89" fill="currentColor" />
             <ellipse cx="36.3125" cy="33.7637" rx="2.69" ry="2.89" fill="currentColor" />
           </svg>
+          <span class="cart-link__count" data-cart-count hidden aria-hidden="true">0</span>
         </a>
       </div>
 
@@ -109,8 +112,8 @@
             </ul>
           </div>
           <nav class="carousel-nav gallery__nav" aria-label="Product gallery: previous or next">
-            <a class="carousel-nav__arrow carousel-nav__arrow--prev" href="#gallery-frame-1" aria-label="Previous image"></a>
-            <a class="carousel-nav__arrow carousel-nav__arrow--next" href="#gallery-frame-4" aria-label="Next image"></a>
+            <a class="carousel-nav__arrow carousel-nav__arrow--prev" href="#gallery-frame-1" aria-label="Previous image"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6 8 12l8 6" /></svg></a>
+            <a class="carousel-nav__arrow carousel-nav__arrow--next" href="#gallery-frame-4" aria-label="Next image"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6 8 6-8 6" /></svg></a>
           </nav>
         </section>
 
@@ -120,33 +123,38 @@
 
           <div class="carousel" id="related-carousel" role="region" aria-label="Related products">
             <ul class="carousel__track">
-              <li class="carousel__item">
+              <li class="carousel__item" id="related-item-1">
                 <a class="tile tile--filled" href="product.html" aria-label="Related product 1">
                   <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
                 </a>
               </li>
-              <li class="carousel__item">
+              <li class="carousel__item" id="related-item-2">
                 <a class="tile tile--filled" href="product.html" aria-label="Related product 2">
                   <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
                 </a>
               </li>
-              <li class="carousel__item">
+              <li class="carousel__item" id="related-item-3">
                 <a class="tile tile--filled" href="product.html" aria-label="Related product 3">
                   <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
                 </a>
               </li>
-              <li class="carousel__item">
+              <li class="carousel__item" id="related-item-4">
                 <a class="tile tile--filled" href="product.html" aria-label="Related product 4">
                   <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
                 </a>
               </li>
-              <li class="carousel__item">
+              <li class="carousel__item" id="related-item-5">
                 <a class="tile tile--filled" href="product.html" aria-label="Related product 5">
                   <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
                 </a>
               </li>
             </ul>
           </div>
+
+          <nav class="carousel-nav related__nav" aria-label="Related products: previous or next">
+            <a class="carousel-nav__arrow carousel-nav__arrow--prev" href="#related-item-1" aria-label="Previous related product"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6 8 12l8 6" /></svg></a>
+            <a class="carousel-nav__arrow carousel-nav__arrow--next" href="#related-item-5" aria-label="Next related product"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6 8 6-8 6" /></svg></a>
+          </nav>
 
           <p class="related__text">Lorem ipsum dolor sit amet consectetur adipiscing elit. Nulla cum aliquip quas nulla nisi eu facere nobis occaecat. Minus quod et ducimus proident anim ad animi irure sunt quo dolor.</p>
         </section>
@@ -237,6 +245,8 @@
             </fieldset>
 
             <button class="btn btn--primary btn--block details__checkout" type="submit">Check out</button>
+            <button class="btn btn--block details__add-to-cart" type="button" data-add-to-cart>Add to cart</button>
+            <p class="cart-feedback" data-cart-feedback role="status" aria-live="polite"></p>
           </form>
         </section>
 

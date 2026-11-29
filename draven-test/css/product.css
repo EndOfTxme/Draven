@@ -120,6 +120,48 @@
   line-height: 1.5;
 }
 
+/* Match the home page's centered circular arrow controls. */
+.page-product .carousel-nav {
+  gap: 14px;
+}
+
+.page-product .carousel-nav .carousel-nav__arrow {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  color: var(--camel);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.page-product .carousel-nav .carousel-nav__arrow::before {
+  content: none;
+}
+
+.page-product .carousel-arrow-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--camel);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-product .carousel-nav .carousel-nav__arrow:hover {
+  background: rgb(109 58 60 / 0.5);
+  border-color: var(--camel);
+}
+
+.page-product .carousel-nav .carousel-nav__arrow:focus-visible {
+  outline: 2px solid var(--camel);
+  outline-offset: 3px;
+}
+
 
 /* ==========================================================================
    Product details
