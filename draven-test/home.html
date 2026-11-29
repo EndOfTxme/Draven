@@ -18,10 +18,12 @@
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/gallery.css">
   <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/quick-view.css">
   <script src="js/carousel-controls.js" defer></script>
   <script src="js/gallery-scroll.js" defer></script>
   <script src="js/search-panel.js" defer></script>
   <script src="js/cart.js" defer></script>
+  <script src="js/quick-view.js" defer></script>
 </head>
 
 <body class="page-home">
@@ -143,7 +145,7 @@
           <article class="panel featured-card">
             <div class="featured-card__media placeholder-media" role="img" aria-label="Featured product image (placeholder)"></div>
             <p class="featured-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            <a class="btn featured-card__button" href="product.html">View product</a>
+            <a class="btn featured-card__button" href="product.html" data-quick-view data-product-id="featured-item" data-product-name="Featured item">View product</a>
           </article>
         </div>
 
@@ -160,7 +162,7 @@
                   <div class="product-card__media">
                     <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-card" /></svg>
                   </div>
-                  <h3 class="product-card__title"><a class="stretched-link" href="product.html">Lorem ipsum dolor sit amet,</a></h3>
+                  <h3 class="product-card__title"><a class="stretched-link" href="product.html" data-quick-view data-product-id="featured-1">Lorem ipsum dolor sit amet,</a></h3>
                   <p class="product-card__text">consectetur adipiscing elit.</p>
                   <span class="product-card__cta" aria-hidden="true">View product</span>
                 </article>
@@ -171,7 +173,7 @@
                   <div class="product-card__media">
                     <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-card" /></svg>
                   </div>
-                  <h3 class="product-card__title"><a class="stretched-link" href="product.html">Lorem ipsum dolor sit amet,</a></h3>
+                  <h3 class="product-card__title"><a class="stretched-link" href="product.html" data-quick-view data-product-id="featured-2">Lorem ipsum dolor sit amet,</a></h3>
                   <p class="product-card__text">consectetur adipiscing elit.</p>
                   <span class="product-card__cta" aria-hidden="true">View product</span>
                 </article>
@@ -182,7 +184,7 @@
                   <div class="product-card__media">
                     <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-card" /></svg>
                   </div>
-                  <h3 class="product-card__title"><a class="stretched-link" href="product.html">Lorem ipsum dolor sit amet,</a></h3>
+                  <h3 class="product-card__title"><a class="stretched-link" href="product.html" data-quick-view data-product-id="featured-3">Lorem ipsum dolor sit amet,</a></h3>
                   <p class="product-card__text">consectetur adipiscing elit.</p>
                   <span class="product-card__cta" aria-hidden="true">View product</span>
                 </article>
@@ -193,7 +195,7 @@
                   <div class="product-card__media">
                     <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-card" /></svg>
                   </div>
-                  <h3 class="product-card__title"><a class="stretched-link" href="product.html">Lorem ipsum dolor sit amet,</a></h3>
+                  <h3 class="product-card__title"><a class="stretched-link" href="product.html" data-quick-view data-product-id="featured-4">Lorem ipsum dolor sit amet,</a></h3>
                   <p class="product-card__text">consectetur adipiscing elit.</p>
                   <span class="product-card__cta" aria-hidden="true">View product</span>
                 </article>
@@ -204,7 +206,7 @@
                   <div class="product-card__media">
                     <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-card" /></svg>
                   </div>
-                  <h3 class="product-card__title"><a class="stretched-link" href="product.html">Lorem ipsum dolor sit amet,</a></h3>
+                  <h3 class="product-card__title"><a class="stretched-link" href="product.html" data-quick-view data-product-id="featured-5">Lorem ipsum dolor sit amet,</a></h3>
                   <p class="product-card__text">consectetur adipiscing elit.</p>
                   <span class="product-card__cta" aria-hidden="true">View product</span>
                 </article>
@@ -230,20 +232,20 @@
           <div class="gallery-strip" id="gallery-strip">
             <div class="gallery-room" aria-label="Gallery room">
               <img class="room-template" src="assets/room-view.svg" alt="Gallery room with four placeholder frames">
-              <a class="room-hotspot room-hotspot--one" href="product.html" aria-label="View product: placeholder artwork 1"></a>
-              <a class="room-hotspot room-hotspot--two" href="product.html" aria-label="View product: placeholder artwork 2"></a>
-              <a class="room-hotspot room-hotspot--three" href="product.html" aria-label="View product: placeholder artwork 3"></a>
-              <a class="room-hotspot room-hotspot--four" href="product.html" aria-label="View product: placeholder artwork 4"></a>
+              <a class="room-hotspot room-hotspot--one" href="product.html" data-quick-view data-product-id="room-1" data-product-name="Placeholder artwork 1" aria-label="View product: placeholder artwork 1"></a>
+              <a class="room-hotspot room-hotspot--two" href="product.html" data-quick-view data-product-id="room-2" data-product-name="Placeholder artwork 2" aria-label="View product: placeholder artwork 2"></a>
+              <a class="room-hotspot room-hotspot--three" href="product.html" data-quick-view data-product-id="room-3" data-product-name="Placeholder artwork 3" aria-label="View product: placeholder artwork 3"></a>
+              <a class="room-hotspot room-hotspot--four" href="product.html" data-quick-view data-product-id="room-4" data-product-name="Placeholder artwork 4" aria-label="View product: placeholder artwork 4"></a>
             </div>
             <div class="gallery-panel" aria-label="More gallery artwork">
-              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 1"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
-              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 2"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
-              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 3"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
-              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 4"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
-              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 5"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
-              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 6"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
-              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 7"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
-              <a class="gallery-item" href="product.html" aria-label="View product: gallery placeholder 8"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" data-quick-view data-product-id="gallery-1" data-product-name="Gallery placeholder 1" aria-label="View product: gallery placeholder 1"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" data-quick-view data-product-id="gallery-2" data-product-name="Gallery placeholder 2" aria-label="View product: gallery placeholder 2"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" data-quick-view data-product-id="gallery-3" data-product-name="Gallery placeholder 3" aria-label="View product: gallery placeholder 3"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" data-quick-view data-product-id="gallery-4" data-product-name="Gallery placeholder 4" aria-label="View product: gallery placeholder 4"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" data-quick-view data-product-id="gallery-5" data-product-name="Gallery placeholder 5" aria-label="View product: gallery placeholder 5"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" data-quick-view data-product-id="gallery-6" data-product-name="Gallery placeholder 6" aria-label="View product: gallery placeholder 6"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" data-quick-view data-product-id="gallery-7" data-product-name="Gallery placeholder 7" aria-label="View product: gallery placeholder 7"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
+              <a class="gallery-item" href="product.html" data-quick-view data-product-id="gallery-8" data-product-name="Gallery placeholder 8" aria-label="View product: gallery placeholder 8"><svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#arch-tall" /></svg></a>
             </div>
           </div>
         </div>
@@ -269,6 +271,44 @@
     </section>
 
   </main>
+
+  <dialog class="quick-view" id="quick-view" aria-labelledby="quick-view-title" data-product-purchase data-product-id="" data-product-name="">
+    <button class="quick-view__close" type="button" data-quick-view-close aria-label="Close quick view">×</button>
+    <div class="quick-view__layout">
+      <div class="quick-view__image placeholder-media" role="img" aria-label="Product image placeholder"></div>
+      <div class="quick-view__details">
+        <p class="quick-view__eyebrow">Quick view</p>
+        <h2 class="quick-view__title" id="quick-view-title">Lorem ipsum</h2>
+        <p class="quick-view__description" data-quick-view-description>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <fieldset class="quick-view__group">
+          <legend>Size</legend>
+          <div class="quick-view__choices">
+            <label><input type="radio" name="size" value="s" checked><span>S</span></label>
+            <label><input type="radio" name="size" value="m"><span>M</span></label>
+            <label><input type="radio" name="size" value="l"><span>L</span></label>
+            <label><input type="radio" name="size" value="xl"><span>XL</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quick-view__group">
+          <legend>Color</legend>
+          <div class="quick-view__choices quick-view__choices--colors">
+            <label><input type="radio" name="color" value="black"><span class="quick-view__swatch quick-view__swatch--black"><span class="visually-hidden">Black</span></span></label>
+            <label><input type="radio" name="color" value="wine"><span class="quick-view__swatch quick-view__swatch--wine"><span class="visually-hidden">Wine</span></span></label>
+            <label><input type="radio" name="color" value="rubine"><span class="quick-view__swatch quick-view__swatch--rubine"><span class="visually-hidden">Rubine</span></span></label>
+            <label><input type="radio" name="color" value="crimson"><span class="quick-view__swatch quick-view__swatch--crimson"><span class="visually-hidden">Crimson</span></span></label>
+            <label><input type="radio" name="color" value="boho"><span class="quick-view__swatch quick-view__swatch--boho"><span class="visually-hidden">Boho</span></span></label>
+            <label><input type="radio" name="color" value="camel" checked><span class="quick-view__swatch quick-view__swatch--camel"><span class="visually-hidden">Camel</span></span></label>
+            <label><input type="radio" name="color" value="bone"><span class="quick-view__swatch quick-view__swatch--bone"><span class="visually-hidden">Bone</span></span></label>
+          </div>
+        </fieldset>
+        <div class="quick-view__actions">
+          <button class="btn btn--primary btn--block" type="button" data-add-to-cart>Add to cart</button>
+          <a class="btn btn--block" href="product.html">View full details</a>
+        </div>
+        <p class="cart-feedback" data-cart-feedback role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
 
 
   <!-- ======================= FOOTER ======================= -->
