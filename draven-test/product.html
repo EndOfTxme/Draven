@@ -19,7 +19,6 @@
   <link rel="stylesheet" href="css/cart.css">
   <script src="js/products.js" defer></script>
   <script src="js/product-page.js" defer></script>
-  <script src="js/recommendations.js" defer></script>
   <script src="js/reviews.js" defer></script>
   <script src="js/carousel-controls.js" defer></script>
   <script src="js/search-panel.js" defer></script>
@@ -83,8 +82,8 @@
         <a class="search-result" href="product.html?id=thorn-lace-gloves" data-category="accessories" data-search="thorn lace gloves elbow-length black lace floral pattern stretch fit accessory"><span class="search-result__image" aria-hidden="true"></span><span><strong>Thorn Lace Gloves</strong><small>Accessories · ₱599</small></span></a>
         <a class="search-result" href="product.html?id=crimson-veil-cape" data-category="outerwear" data-search="crimson veil cape deep maroon velvet satin lining hooded warm cold dramatic outerwear"><span class="search-result__image" aria-hidden="true"></span><span><strong>Crimson Veil Cape</strong><small>Outerwear · ₱2,999</small></span></a>
         <a class="search-result" href="product.html?id=vesper-platform-boots" data-category="footwear" data-search="vesper platform boots knee-high black heavy buckles chunky sole tall sturdy comfortable dance footwear"><span class="search-result__image" aria-hidden="true"></span><span><strong>Vesper Platform Boots</strong><small>Footwear · ₱3,499</small></span></a>
-        <a class="search-result" href="product.html?id=lorem-ipsum-necklace" data-category="accessories" data-search="lorem ipsum necklace accessory gothic"><span class="search-result__image" aria-hidden="true"></span><span><strong>Lorem Ipsum Necklace</strong><small>Accessory · Pricing coming soon</small></span></a>
-        <a class="search-result" href="product.html?id=lorem-ipsum-jacket" data-category="tops" data-search="dark style lorem ipsum jacket coat"><span class="search-result__image" aria-hidden="true"></span><span><strong>Lorem Ipsum Jacket</strong><small>Top · Pricing coming soon</small></span></a><p class="search-panel__empty" hidden>No matches found.</p>
+        <a class="search-result" href="product.html" data-category="accessories" data-search="lorem ipsum necklace accessory gothic"><span class="search-result__image" aria-hidden="true"></span><span><strong>Lorem Ipsum Necklace</strong><small>Accessory · Lorem ipsum dolor sit amet</small></span></a>
+        <a class="search-result" href="product.html" data-category="tops" data-search="dark style lorem ipsum jacket coat"><span class="search-result__image" aria-hidden="true"></span><span><strong>Lorem Ipsum Jacket</strong><small>Top · Lorem ipsum dolor sit amet</small></span></a><p class="search-panel__empty" hidden>No matches found.</p>
       </div><p class="search-panel__hint">Choose a category or type to search · Esc to close</p>
     </section>
   </div>
@@ -113,18 +112,46 @@
           </nav>
         </section>
 
-        <!-- ======================= YOU MAY ALSO LIKE ======================= -->
+        <!-- ======================= RELATED PRODUCTS ======================= -->
         <section class="panel related" aria-labelledby="related-title">
-          <h2 class="section-title section-title--sm" id="related-title">You may also like</h2>
+          <h2 class="section-title section-title--sm" id="related-title">Lorem ipsum</h2>
 
-          <div class="carousel" id="related-carousel" role="region" aria-label="You may also like">
-            <ul class="carousel__track" data-recommendations></ul>
+          <div class="carousel" id="related-carousel" role="region" aria-label="Related products">
+            <ul class="carousel__track">
+              <li class="carousel__item" id="related-item-1">
+                <a class="tile tile--filled" href="product.html" aria-label="Related product 1">
+                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                </a>
+              </li>
+              <li class="carousel__item" id="related-item-2">
+                <a class="tile tile--filled" href="product.html" aria-label="Related product 2">
+                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                </a>
+              </li>
+              <li class="carousel__item" id="related-item-3">
+                <a class="tile tile--filled" href="product.html" aria-label="Related product 3">
+                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                </a>
+              </li>
+              <li class="carousel__item" id="related-item-4">
+                <a class="tile tile--filled" href="product.html" aria-label="Related product 4">
+                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                </a>
+              </li>
+              <li class="carousel__item" id="related-item-5">
+                <a class="tile tile--filled" href="product.html" aria-label="Related product 5">
+                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                </a>
+              </li>
+            </ul>
           </div>
 
-          <nav class="carousel-nav related__nav" aria-label="You may also like: previous or next">
+          <nav class="carousel-nav related__nav" aria-label="Related products: previous or next">
             <a class="carousel-nav__arrow carousel-nav__arrow--prev" href="#related-item-1" aria-label="Previous related product"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6 8 12l8 6" /></svg></a>
             <a class="carousel-nav__arrow carousel-nav__arrow--next" href="#related-item-5" aria-label="Next related product"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6 8 6-8 6" /></svg></a>
           </nav>
+
+          <p class="related__text">Lorem ipsum dolor sit amet consectetur adipiscing elit. Nulla cum aliquip quas nulla nisi eu facere nobis occaecat. Minus quod et ducimus proident anim ad animi irure sunt quo dolor.</p>
         </section>
 
         <!-- ======================= CALL TO ACTION (small screens only) ======================= -->
@@ -154,7 +181,6 @@
 
           <p class="details__price">₱2,499</p>
           <p class="details__text">Midnight-black lace over a fitted bodice, with a floor-length skirt that moves like smoke. Corset-style lacing at the back and delicate bell sleeves.</p>
-          <p class="details__availability" data-product-availability hidden>Product details, options, and pricing will be added soon.</p>
 
           <form class="options" action="checkout.html" method="get">
 
@@ -282,18 +308,6 @@
           <p class="review-list__empty" data-review-empty>No reviews yet. Be the first to share your thoughts.</p>
           <ul class="review-list" data-review-list aria-label="Customer reviews"></ul>
         </section>
-
-        <dialog class="review-delete-dialog" data-review-delete-dialog aria-labelledby="review-delete-title" aria-describedby="review-delete-description">
-          <div class="review-delete-dialog__frame">
-            <p class="review-delete-dialog__eyebrow">Review management</p>
-            <h2 id="review-delete-title">Delete this review?</h2>
-            <p id="review-delete-description">Your review and star rating will be removed from this product. This action cannot be undone.</p>
-            <div class="review-delete-dialog__actions">
-              <button class="review-delete-dialog__keep" type="button" data-review-delete-cancel autofocus>Keep review</button>
-              <button class="review-delete-dialog__confirm" type="button" data-review-delete-confirm>Delete review</button>
-            </div>
-          </div>
-        </dialog>
 
       </div>
 
