@@ -22,6 +22,15 @@
 
   if (product.isPlaceholder) return;
 
+  if (optionsForm) {
+    optionsForm.addEventListener("submit", (event) => {
+      const addProduct = window.DRAVEN_CART?.addProduct;
+      if (!addProduct || !addProduct(details, { showFeedback: false })) {
+        event.preventDefault();
+      }
+    });
+  }
+
   const selectedSize = params.get("size") || "s";
   const selectedColor = params.get("color") || product.defaultColor;
   const sizeInput = details.querySelector(`input[name="size"][value="${CSS.escape(selectedSize)}"]`);
