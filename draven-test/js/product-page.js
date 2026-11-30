@@ -23,12 +23,7 @@
   if (product.isPlaceholder) return;
 
   if (optionsForm) {
-    optionsForm.addEventListener("submit", (event) => {
-      const addProduct = window.DRAVEN_CART?.addProduct;
-      if (!addProduct || !addProduct(details, { showFeedback: false })) {
-        event.preventDefault();
-      }
-    });
+    optionsForm.addEventListener("submit", (event) => event.preventDefault());
   }
 
   const selectedSize = params.get("size") || "s";

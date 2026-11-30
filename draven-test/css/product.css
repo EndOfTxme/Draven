@@ -409,7 +409,7 @@
 .swatch-6 { --swatch: #c6b39a; }   /* Camel */
 .swatch-7 { --swatch: #e6dac7; }   /* Bone */
 
-.details__checkout {
+.details__add-to-cart {
   min-height: 54px;
   margin-top: 4px;
   border-radius: 999px;

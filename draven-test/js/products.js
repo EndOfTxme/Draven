@@ -4,6 +4,8 @@
     ["featured-5", "Lorem Ipsum Piece", "accessories"],
     ["lorem-ipsum-necklace", "Lorem Ipsum Necklace", "accessories"],
     ["lorem-ipsum-jacket", "Lorem Ipsum Jacket", "tops"],
+    ["lorem-ipsum-shirt", "Lorem Ipsum Shirt", "tops"],
+    ["lorem-ipsum-trousers", "Lorem Ipsum Trousers", "bottoms"],
     ["room-1", "Gallery Frame 1", "art"],
     ["room-2", "Gallery Frame 2", "art"],
     ["room-3", "Gallery Frame 3", "art"],

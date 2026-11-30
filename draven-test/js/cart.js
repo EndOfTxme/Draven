@@ -102,7 +102,7 @@
 
     list.innerHTML = items.length
       ? items.map((item) => `<li><span>${escapeHtml(item.name)} · ${escapeHtml(item.size)} · ${escapeHtml(item.color)} &times; ${item.quantity}</span><span>${formatPrice(item.price * item.quantity)}</span></li>`).join("")
-      : "<li><span>Your cart is empty</span><span>$0.00</span></li>";
+      : `<li><span>Your cart is empty</span><span>${formatPrice(0)}</span></li>`;
 
     const totalNodes = document.querySelectorAll(".summary__total, .summary__totals dd");
     totalNodes.forEach((node, index) => {
@@ -349,6 +349,11 @@
   window.DRAVEN_CART = {
     ...(window.DRAVEN_CART || {}),
     addProduct: addProductToCart,
+    getItems: () => items.map((item) => ({ ...item })),
+    clear: () => {
+      items = [];
+      save();
+    },
   };
 
   document.querySelectorAll("[data-add-to-cart]").forEach((button) => {
