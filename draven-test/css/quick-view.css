@@ -184,6 +184,14 @@
   border-radius: 999px;
 }
 
+.quick-view__actions [data-add-to-cart]:disabled {
+  color: var(--camel-muted);
+  background: var(--roast);
+  border: 1px solid var(--line-soft);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
 body:has(.quick-view[open]) {
   overflow: hidden;
 }

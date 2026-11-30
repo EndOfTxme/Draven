@@ -115,9 +115,47 @@
   aspect-ratio: 299 / 276;
 }
 
-.related__text {
-  font-size: 1.1rem;
-  line-height: 1.5;
+.related__tile {
+  position: relative;
+  overflow: hidden;
+  color: var(--camel-light);
+  text-decoration: none;
+  background: var(--tamarind);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-s);
+}
+
+.related__tile .arch {
+  position: absolute;
+  inset: 0;
+}
+
+.related__tile-info {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  padding: 13px 14px 12px;
+  background: linear-gradient(transparent, rgb(20 4 7 / 0.94) 38%);
+}
+
+.related__tile-info strong {
+  overflow: hidden;
+  font: 500 1rem/1.25 var(--font-heading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.related__tile-info small {
+  color: var(--camel);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.related__tile:hover .related__tile-info strong {
+  color: var(--camel-light);
 }
 
 /* Match the home page's centered circular arrow controls. */
@@ -196,10 +234,22 @@
   font-size: 1.25rem;
 }
 
+.details__availability {
+  padding: 10px 14px;
+  color: var(--camel-muted);
+  font-size: 1rem;
+  background: rgb(198 179 154 / 0.05);
+  border-left: 2px solid var(--line);
+}
+
 /* ---- Size and color options --------------------------------------------- */
 .options {
   display: grid;
   gap: 22px;
+}
+
+.options[hidden] {
+  display: none;
 }
 
 .options__group {

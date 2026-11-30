@@ -1,5 +1,39 @@
 (() => {
+  const placeholderDescriptions = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Full product details and pricing are coming soon.";
+  const placeholderDefinitions = [
+    ["featured-5", "Lorem Ipsum Piece", "accessories"],
+    ["lorem-ipsum-necklace", "Lorem Ipsum Necklace", "accessories"],
+    ["lorem-ipsum-jacket", "Lorem Ipsum Jacket", "tops"],
+    ["room-1", "Gallery Frame 1", "art"],
+    ["room-2", "Gallery Frame 2", "art"],
+    ["room-3", "Gallery Frame 3", "art"],
+    ["room-4", "Gallery Frame 4", "art"],
+    ["gallery-1", "Gallery Artwork 1", "art"],
+    ["gallery-2", "Gallery Artwork 2", "art"],
+    ["gallery-3", "Gallery Artwork 3", "art"],
+    ["gallery-4", "Gallery Artwork 4", "art"],
+    ["gallery-5", "Gallery Artwork 5", "art"],
+    ["gallery-6", "Gallery Artwork 6", "art"],
+    ["gallery-7", "Gallery Artwork 7", "art"],
+    ["gallery-8", "Gallery Artwork 8", "art"],
+    ["related-placeholder-1", "Related Collection Piece 1", "accessories"],
+    ["related-placeholder-2", "Related Collection Piece 2", "accessories"],
+    ["related-placeholder-3", "Related Collection Piece 3", "accessories"],
+    ["related-placeholder-4", "Related Collection Piece 4", "accessories"],
+    ["related-placeholder-5", "Related Collection Piece 5", "accessories"],
+  ];
+  const placeholderProducts = Object.fromEntries(placeholderDefinitions.map(([id, name, category]) => [id, Object.freeze({
+    id,
+    name,
+    category,
+    description: placeholderDescriptions,
+    price: 0,
+    defaultColor: "black",
+    isPlaceholder: true,
+  })]));
+
   window.DRAVEN_PRODUCTS = Object.freeze({
+    ...placeholderProducts,
     "nocturne-dress": Object.freeze({
       id: "nocturne-dress",
       name: "Nocturne Dress",

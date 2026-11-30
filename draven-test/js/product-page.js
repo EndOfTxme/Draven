@@ -8,10 +8,19 @@
   details.dataset.productId = product.id;
   details.dataset.productName = product.name;
   details.dataset.productPrice = String(product.price);
+  details.dataset.productPlaceholder = String(Boolean(product.isPlaceholder));
   document.querySelector("#product-title").textContent = product.name;
-  document.querySelector(".details__price").textContent = `₱${(product.price / 100).toLocaleString("en-PH", { maximumFractionDigits: 2 })}`;
+  document.querySelector(".details__price").textContent = product.isPlaceholder
+    ? "Pricing coming soon"
+    : `₱${(product.price / 100).toLocaleString("en-PH", { maximumFractionDigits: 2 })}`;
   document.querySelector(".details__text").textContent = product.description;
+  const optionsForm = details.querySelector(".options");
+  const placeholderNote = details.querySelector("[data-product-availability]");
+  if (optionsForm) optionsForm.hidden = Boolean(product.isPlaceholder);
+  if (placeholderNote) placeholderNote.hidden = !product.isPlaceholder;
   document.title = `${product.name} — Draven`;
+
+  if (product.isPlaceholder) return;
 
   const selectedSize = params.get("size") || "s";
   const selectedColor = params.get("color") || product.defaultColor;

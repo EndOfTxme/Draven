@@ -6,6 +6,8 @@
   const price = dialog.querySelector("[data-quick-view-price]");
   const description = dialog.querySelector("[data-quick-view-description]");
   const image = dialog.querySelector(".quick-view__image");
+  const addToCartButton = dialog.querySelector("[data-add-to-cart]");
+  const optionGroups = Array.from(dialog.querySelectorAll(".quick-view__group"));
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a[data-quick-view]");
@@ -23,14 +25,22 @@
       || feature?.querySelector(".featured-card__text")?.textContent.trim()
       || "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
     const productPrice = product?.price ?? (Number(link.dataset.productPrice) || 0);
+    const isPlaceholder = Boolean(product?.isPlaceholder);
 
     dialog.dataset.productId = link.dataset.productId || productName.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     dialog.dataset.productName = productName;
     dialog.dataset.productPrice = String(productPrice);
     title.textContent = productName;
-    price.textContent = productPrice > 0 ? `₱${(productPrice / 100).toLocaleString("en-PH", { maximumFractionDigits: 2 })}` : "";
+    price.textContent = isPlaceholder
+      ? "Pricing coming soon"
+      : productPrice > 0 ? `₱${(productPrice / 100).toLocaleString("en-PH", { maximumFractionDigits: 2 })}` : "";
     description.textContent = productDescription;
     image.setAttribute("aria-label", `${productName} image placeholder`);
+    optionGroups.forEach((group) => { group.hidden = isPlaceholder; });
+    if (addToCartButton) {
+      addToCartButton.disabled = isPlaceholder;
+      addToCartButton.textContent = isPlaceholder ? "Coming soon" : "Add to cart";
+    }
     dialog.querySelector('input[name="size"][value="s"]').checked = true;
     dialog.querySelector(`input[name="color"][value="${CSS.escape(product?.defaultColor || "camel")}"]`).checked = true;
     const fullDetails = dialog.querySelector("[data-quick-view-full]");
