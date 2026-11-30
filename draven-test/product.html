@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/cart.css">
   <script src="js/products.js" defer></script>
   <script src="js/product-page.js" defer></script>
+  <script src="js/reviews.js" defer></script>
   <script src="js/carousel-controls.js" defer></script>
   <script src="js/search-panel.js" defer></script>
   <script src="js/cart.js" defer></script>
@@ -72,14 +73,15 @@
       <label class="search-panel__search"><span class="visually-hidden">Search clothing</span><svg viewBox="0 0 24 30" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="9.5" cy="9.5" r="7" stroke-width="3.2" /><path d="M14.8 15.3 22.2 26" stroke-width="3.6" stroke-linecap="round" /></svg><input class="search__input" id="site-search" type="search" placeholder="Search clothes" autocomplete="off" spellcheck="false"><button class="search-panel__clear" type="button" aria-label="Clear search" hidden>×</button></label>
       <div class="search-panel__top"><h2 id="search-panel-title">Find your next look</h2><button class="search-panel__close" type="button" aria-label="Close search">×</button></div>
       <div class="search-panel__tabs" role="tablist" aria-label="Clothing categories">
-        <button class="search-panel__tab is-active" type="button" role="tab" aria-selected="true" data-category="all">All</button><button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="tops">Tops</button><button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="dresses">Dresses</button><button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="bottoms">Bottoms</button><button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="accessories">Accessories</button>
+        <button class="search-panel__tab is-active" type="button" role="tab" aria-selected="true" data-category="all">All</button><button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="tops">Tops</button><button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="outerwear">Outerwear</button><button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="dresses">Dresses</button><button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="bottoms">Bottoms</button><button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="accessories">Accessories</button><button class="search-panel__tab" type="button" role="tab" aria-selected="false" data-category="footwear">Footwear</button>
       </div>
       <div class="search-panel__suggestions"><h3>Recent</h3><div class="search-panel__recent"><button type="button" data-query="Lorem ipsum">Lorem ipsum</button><button type="button" data-query="Gothic clothing">Gothic clothing</button></div><h3>Trending</h3><div class="search-panel__trending"><button type="button" data-query="Lorem ipsum">↗ Lorem ipsum</button><button type="button" data-query="Gothic clothing">↗ Gothic clothing</button><button type="button" data-query="Dark style">↗ Dark style</button></div></div>
       <div class="search-panel__results" aria-live="polite" hidden><h3 class="search-panel__result-heading">Results</h3>
         <a class="search-result" href="product.html?id=nocturne-dress" data-category="dresses" data-search="nocturne dress black lace fitted bodice floor length gothic"><span class="search-result__image" aria-hidden="true"></span><span><strong>Nocturne Dress</strong><small>Dress · ₱2,499</small></span></a>
         <a class="search-result" href="product.html?id=raven-corset-top" data-category="tops" data-search="raven corset top structured black satin steel boning silver hook eye waist jeans skirts"><span class="search-result__image" aria-hidden="true"></span><span><strong>Raven Corset Top</strong><small>Top · ₱1,499</small></span></a>
-        <a class="search-result" href="product.html" data-category="tops" data-search="lorem ipsum shirt gothic top"><span class="search-result__image" aria-hidden="true"></span><span><strong>Lorem Ipsum Shirt</strong><small>Top · Lorem ipsum dolor sit amet</small></span></a>
-        <a class="search-result" href="product.html" data-category="bottoms" data-search="lorem ipsum trousers pants dark"><span class="search-result__image" aria-hidden="true"></span><span><strong>Lorem Ipsum Trousers</strong><small>Bottoms · Lorem ipsum dolor sit amet</small></span></a>
+        <a class="search-result" href="product.html?id=thorn-lace-gloves" data-category="accessories" data-search="thorn lace gloves elbow-length black lace floral pattern stretch fit accessory"><span class="search-result__image" aria-hidden="true"></span><span><strong>Thorn Lace Gloves</strong><small>Accessories · ₱599</small></span></a>
+        <a class="search-result" href="product.html?id=crimson-veil-cape" data-category="outerwear" data-search="crimson veil cape deep maroon velvet satin lining hooded warm cold dramatic outerwear"><span class="search-result__image" aria-hidden="true"></span><span><strong>Crimson Veil Cape</strong><small>Outerwear · ₱2,999</small></span></a>
+        <a class="search-result" href="product.html?id=vesper-platform-boots" data-category="footwear" data-search="vesper platform boots knee-high black heavy buckles chunky sole tall sturdy comfortable dance footwear"><span class="search-result__image" aria-hidden="true"></span><span><strong>Vesper Platform Boots</strong><small>Footwear · ₱3,499</small></span></a>
         <a class="search-result" href="product.html" data-category="accessories" data-search="lorem ipsum necklace accessory gothic"><span class="search-result__image" aria-hidden="true"></span><span><strong>Lorem Ipsum Necklace</strong><small>Accessory · Lorem ipsum dolor sit amet</small></span></a>
         <a class="search-result" href="product.html" data-category="tops" data-search="dark style lorem ipsum jacket coat"><span class="search-result__image" aria-hidden="true"></span><span><strong>Lorem Ipsum Jacket</strong><small>Top · Lorem ipsum dolor sit amet</small></span></a><p class="search-panel__empty" hidden>No matches found.</p>
       </div><p class="search-panel__hint">Choose a category or type to search · Esc to close</p>
@@ -168,12 +170,12 @@
         <section class="panel details" aria-labelledby="product-title" data-product-purchase data-product-id="nocturne-dress" data-product-name="Nocturne Dress" data-product-price="249900">
           <div class="details__head">
             <h1 class="details__title" id="product-title">Nocturne Dress</h1>
-            <div class="stars" role="img" aria-label="5 out of 5 stars">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+            <div class="stars" data-product-rating-stars role="img" aria-label="No reviews yet">
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
             </div>
           </div>
 
@@ -249,50 +251,75 @@
           <h2 class="section-title" id="reviews-title">Rizzdanao</h2>
 
           <div class="rating">
-            <div class="stars stars--lg" role="img" aria-label="5 out of 5 stars">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+            <div class="stars stars--lg" data-review-average-stars role="img" aria-label="No reviews yet">
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
             </div>
-            <p class="rating__score">5.0 Average Rating</p>
-            <p class="rating__count">based on 100,000 reviews</p>
+            <p class="rating__score" data-review-average>0.0 Average Rating</p>
+            <p class="rating__count" data-review-count>No reviews yet</p>
           </div>
 
-          <ul class="review-list">
+          <form class="review-form" data-review-form>
+            <div class="review-form__intro">
+              <h3 class="review-form__title">Leave a review</h3>
+              <p class="review-form__identity">Posting as <strong>Anonymous User</strong></p>
+            </div>
 
-            <li>
-              <article class="review">
-                <header class="review__head">
-                  <h3 class="review__title">Lorem ipsum!</h3>
-                  <span class="review__date">Yesterday</span>
-                </header>
-                <p>lorem ipsum dolor sit amet consectetur adipiscing elit omnis laborum minim non similique cumque iusto magna magna accusamus rerum dolorem omnis occaecat dignissimos lorem in in atque tempore dignissimos deserunt ea do sunt dolores voluptas lorem et at et minim quidem est occaecat laborum voluptate ad non temporibus est pariatur officia aute eum praesentium consequat dolore quis qui omnis excepturi sunt in sed et est officia culpa nulla officia nam in labore est libero qui deleniti aut voluptate nam dolorem</p>
+            <fieldset class="review-form__rating">
+              <legend>Your rating</legend>
+              <div class="review-rating" role="radiogroup" aria-label="Choose a star rating">
+                <label class="review-rating__option" aria-label="1 star">
+                  <input class="visually-hidden" type="radio" name="review-rating" value="1" required>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+                </label>
+                <label class="review-rating__option" aria-label="2 stars">
+                  <input class="visually-hidden" type="radio" name="review-rating" value="2" required>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+                </label>
+                <label class="review-rating__option" aria-label="3 stars">
+                  <input class="visually-hidden" type="radio" name="review-rating" value="3" required>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+                </label>
+                <label class="review-rating__option" aria-label="4 stars">
+                  <input class="visually-hidden" type="radio" name="review-rating" value="4" required>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+                </label>
+                <label class="review-rating__option" aria-label="5 stars">
+                  <input class="visually-hidden" type="radio" name="review-rating" value="5" required>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+                </label>
+              </div>
+              <p class="review-form__rating-note" data-review-rating-note>Select a star rating</p>
+            </fieldset>
 
-                <!-- Review pictures (small screens only) -->
-                <div class="review__media" aria-hidden="true">
-                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><use href="#arch-tall" /></svg>
-                  <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><use href="#arch-tall" /></svg>
-                </div>
-              </article>
-            </li>
+            <label class="review-form__comment">
+              <span>Your comment</span>
+              <textarea name="review-comment" rows="4" maxlength="1000" placeholder="Share what you think about this product..." required></textarea>
+              <span class="review-form__counter"><output data-review-character-count>0</output>/1000</span>
+            </label>
 
-            <li>
-              <article class="review review--reply">
-                <span class="review__avatar" aria-hidden="true"></span>
-                <div class="review__body">
-                  <header class="review__head">
-                    <h3 class="review__title">Draven</h3>
-                    <span class="review__date">Yesterday</span>
-                  </header>
-                  <p>lorem ipsum dolor sit amet consectetur adipiscing elit illum amet reprehenderit est libero est est dolorum omnis mollit facere cupidatat qui excepteur commodo ea irure ea est expedita cupiditate ut nulla ut pariatur labore id velit dolorum nisi quas nulla</p>
-                </div>
-              </article>
-            </li>
+            <button class="btn btn--primary review-form__submit" type="submit">Post review</button>
+            <p class="review-form__status" data-review-status role="status" aria-live="polite"></p>
+          </form>
 
-          </ul>
+          <p class="review-list__empty" data-review-empty>No reviews yet. Be the first to share your thoughts.</p>
+          <ul class="review-list" data-review-list aria-label="Customer reviews"></ul>
         </section>
+
+        <dialog class="review-delete-dialog" data-review-delete-dialog aria-labelledby="review-delete-title" aria-describedby="review-delete-description">
+          <div class="review-delete-dialog__frame">
+            <p class="review-delete-dialog__eyebrow">Review management</p>
+            <h2 id="review-delete-title">Delete this review?</h2>
+            <p id="review-delete-description">Your review and star rating will be removed from this product. This action cannot be undone.</p>
+            <div class="review-delete-dialog__actions">
+              <button class="review-delete-dialog__keep" type="button" data-review-delete-cancel autofocus>Keep review</button>
+              <button class="review-delete-dialog__confirm" type="button" data-review-delete-confirm>Delete review</button>
+            </div>
+          </div>
+        </dialog>
 
       </div>
 

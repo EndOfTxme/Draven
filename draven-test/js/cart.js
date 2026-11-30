@@ -10,14 +10,22 @@
   const readCart = () => {
     try {
       const stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      return Array.isArray(stored) ? stored.filter((item) => item && item.id && item.name).map((item) => ({
-        id: String(item.id),
-        name: String(item.name),
-        size: String(item.size || "S"),
-        color: String(item.color || "Camel"),
-        quantity: Math.max(1, Math.floor(Number(item.quantity) || 1)),
-        price: Math.max(0, Number(item.price) || 0),
-      })) : [];
+      if (!Array.isArray(stored)) return [];
+      return stored.filter((item) => item && item.id && item.name).map((item) => {
+        const id = String(item.id);
+        const variant = id.match(/-(?:S|M|L|XL)-(?:black|wine|rubine|crimson|boho|camel|bone)$/i);
+        const productId = String(item.productId || (variant ? id.slice(0, variant.index) : ""));
+        const product = window.DRAVEN_PRODUCTS?.[productId];
+        return {
+          id,
+          productId,
+          name: product?.name || String(item.name),
+          size: String(item.size || "S"),
+          color: String(item.color || "Camel"),
+          quantity: Math.max(1, Math.floor(Number(item.quantity) || 1)),
+          price: Math.max(0, Number(product?.price ?? item.price) || 0),
+        };
+      });
     } catch {
       return [];
     }
@@ -52,7 +60,13 @@
   const emptyMessage = overlay.querySelector("[data-cart-empty]");
   const subtotalNode = overlay.querySelector("[data-cart-subtotal]");
   const checkoutLink = overlay.querySelector("[data-cart-checkout]");
-  const formatPrice = (amount) => `₱${(amount / 100).toFixed(2)}`;
+  const currencyFormat = new Intl.NumberFormat("en-PH", {
+    style: "currency",
+    currency: "PHP",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+  const formatPrice = (amount) => currencyFormat.format(amount / 100);
 
   const save = () => {
     localStorage.setItem(storageKey, JSON.stringify(items));
@@ -183,11 +197,16 @@
       const color = productRoot.querySelector('input[name="color"]:checked')?.value || "camel";
       const colorName = color.charAt(0).toUpperCase() + color.slice(1);
       const productId = productRoot.dataset.productId || productName.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const productPrice = Number(productRoot.dataset.productPrice) || window.DRAVEN_PRODUCTS?.[productId]?.price || 0;
       const id = `${productId}-${size}-${color}`;
       const existing = items.find((item) => item.id === id);
 
-      if (existing) existing.quantity += 1;
-      else items.push({ id, name: productName, size, color: colorName, quantity: 1, price: 0 });
+      if (existing) {
+        existing.quantity += 1;
+        existing.price = productPrice;
+      } else {
+        items.push({ id, productId, name: productName, size, color: colorName, quantity: 1, price: productPrice });
+      }
 
       save();
       const feedback = productRoot.querySelector("[data-cart-feedback]");

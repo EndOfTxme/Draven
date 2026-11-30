@@ -1223,6 +1223,10 @@ body.page-home .legal--bar {
   stroke-linejoin: round;
 }
 
+.stars svg.is-unfilled {
+  fill: none;
+}
+
 .stars--lg svg {
   width: 36px;
   height: 36px;
