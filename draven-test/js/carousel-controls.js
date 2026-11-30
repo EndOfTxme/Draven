@@ -31,6 +31,7 @@
   if (!gallery || !counter) return;
 
   const frames = Array.from(gallery.querySelectorAll(".gallery__tile"));
+  const indicators = Array.from(document.querySelectorAll("[data-gallery-indicator]"));
   let updateQueued = false;
 
   const updateCounter = () => {
@@ -49,7 +50,24 @@
     });
 
     counter.textContent = `${activeIndex + 1}/${frames.length}`;
+    indicators.forEach((indicator, index) => {
+      indicator.setAttribute("aria-current", String(index === activeIndex));
+    });
   };
+
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener("click", () => {
+      const frame = frames[index];
+      if (!frame) return;
+
+      const frameLeft = frame.getBoundingClientRect().left;
+      const galleryLeft = gallery.getBoundingClientRect().left;
+      gallery.scrollTo({
+        left: gallery.scrollLeft + frameLeft - galleryLeft,
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    });
+  });
 
   gallery.addEventListener("scroll", () => {
     if (updateQueued) return;

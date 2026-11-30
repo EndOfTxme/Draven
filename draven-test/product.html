@@ -24,6 +24,7 @@
   <script src="js/carousel-controls.js" defer></script>
   <script src="js/search-panel.js" defer></script>
   <script src="js/cart.js" defer></script>
+  <script src="js/page-transition.js" defer blocking="render"></script>
 </head>
 
 <body class="page-product">
@@ -111,6 +112,12 @@
             <a class="carousel-nav__arrow carousel-nav__arrow--prev" href="#gallery-frame-1" aria-label="Previous image"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6 8 12l8 6" /></svg></a>
             <a class="carousel-nav__arrow carousel-nav__arrow--next" href="#gallery-frame-4" aria-label="Next image"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6 8 6-8 6" /></svg></a>
           </nav>
+          <div class="gallery__indicators" role="group" aria-label="Choose product image">
+            <button class="gallery__indicator" type="button" data-gallery-indicator aria-label="Show image 1 of 4" aria-current="true"></button>
+            <button class="gallery__indicator" type="button" data-gallery-indicator aria-label="Show image 2 of 4" aria-current="false"></button>
+            <button class="gallery__indicator" type="button" data-gallery-indicator aria-label="Show image 3 of 4" aria-current="false"></button>
+            <button class="gallery__indicator" type="button" data-gallery-indicator aria-label="Show image 4 of 4" aria-current="false"></button>
+          </div>
         </section>
 
         <!-- ======================= YOU MAY ALSO LIKE ======================= -->
@@ -281,6 +288,18 @@
           <p class="review-list__empty" data-review-empty>No reviews yet. Be the first to share your thoughts.</p>
           <ul class="review-list" data-review-list aria-label="Customer reviews"></ul>
         </section>
+
+        <dialog class="review-delete-dialog" data-review-delete-dialog aria-labelledby="review-delete-title" aria-describedby="review-delete-description">
+          <div class="review-delete-dialog__frame">
+            <p class="review-delete-dialog__eyebrow">Review management</p>
+            <h2 id="review-delete-title">Delete this review?</h2>
+            <p id="review-delete-description">Your review and star rating will be removed from this product. This action cannot be undone.</p>
+            <div class="review-delete-dialog__actions">
+              <button class="review-delete-dialog__keep" type="button" data-review-delete-cancel autofocus>Keep review</button>
+              <button class="review-delete-dialog__confirm" type="button" data-review-delete-confirm>Delete review</button>
+            </div>
+          </div>
+        </dialog>
 
       </div>
 

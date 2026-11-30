@@ -34,6 +34,25 @@
   let items = readCart();
   let previousFocus = null;
   let feedbackTimer;
+  let noticeTimer;
+  let noticeClearTimer;
+  const animationTimers = new WeakMap();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let lastRenderedCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  let lastRenderedSubtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  let pendingQuantityChange = null;
+
+  const replayAnimation = (element, className, duration = 560) => {
+    if (!element) return;
+    clearTimeout(animationTimers.get(element));
+    element.classList.remove(className);
+    void element.offsetWidth;
+    element.classList.add(className);
+    animationTimers.set(element, window.setTimeout(() => {
+      element.classList.remove(className);
+      animationTimers.delete(element);
+    }, duration));
+  };
 
   const overlay = document.createElement("div");
   overlay.className = "cart-overlay";
@@ -43,8 +62,11 @@
     <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
       <header class="cart-drawer__header">
         <h2 class="cart-drawer__title" id="cart-title">Your Cart</h2>
-        <button class="cart-drawer__close" type="button" data-cart-close aria-label="Close cart">×</button>
+        <button class="cart-drawer__close" type="button" data-cart-close aria-label="Close cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>
+        </button>
       </header>
+      <p class="cart-drawer__notice" data-cart-notice role="status" aria-live="polite" hidden></p>
       <ul class="cart-drawer__items" data-cart-items></ul>
       <div class="cart-drawer__empty" data-cart-empty hidden>Your cart is empty.</div>
       <footer class="cart-drawer__footer">
@@ -60,6 +82,7 @@
   const emptyMessage = overlay.querySelector("[data-cart-empty]");
   const subtotalNode = overlay.querySelector("[data-cart-subtotal]");
   const checkoutLink = overlay.querySelector("[data-cart-checkout]");
+  const removalNotice = overlay.querySelector("[data-cart-notice]");
   const currencyFormat = new Intl.NumberFormat("en-PH", {
     style: "currency",
     currency: "PHP",
@@ -87,14 +110,39 @@
     });
   };
 
+  const showRemovalNotice = (productName) => {
+    clearTimeout(noticeTimer);
+    clearTimeout(noticeClearTimer);
+    removalNotice.hidden = false;
+    removalNotice.textContent = `${productName} removed from your cart.`;
+    removalNotice.classList.remove("is-visible");
+    void removalNotice.offsetWidth;
+    requestAnimationFrame(() => removalNotice.classList.add("is-visible"));
+    noticeTimer = window.setTimeout(() => {
+      removalNotice.classList.remove("is-visible");
+      noticeClearTimer = window.setTimeout(() => {
+        removalNotice.hidden = true;
+        removalNotice.textContent = "";
+      }, 240);
+    }, 2800);
+  };
+
   function render() {
     const count = items.reduce((sum, item) => sum + item.quantity, 0);
     const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const subtotalChanged = subtotal !== lastRenderedSubtotal;
+    const subtotalDirection = subtotal >= lastRenderedSubtotal ? "increasing" : "decreasing";
+    const quantityChange = pendingQuantityChange;
+    pendingQuantityChange = null;
     const badge = cartLink.querySelector("[data-cart-count]");
     badge.textContent = String(count);
     badge.hidden = count === 0;
+    if (count !== lastRenderedCount && count > 0) replayAnimation(badge, "is-pulsing");
+    lastRenderedCount = count;
     cartLink.setAttribute("aria-label", count ? `View cart, ${count} ${count === 1 ? "item" : "items"}` : "View cart");
     subtotalNode.textContent = formatPrice(subtotal);
+    if (subtotalChanged) replayAnimation(subtotalNode, `is-price-${subtotalDirection}`, 480);
+    lastRenderedSubtotal = subtotal;
     emptyMessage.hidden = items.length !== 0;
     checkoutLink.setAttribute("aria-disabled", String(items.length === 0));
     checkoutLink.tabIndex = items.length ? 0 : -1;
@@ -108,16 +156,72 @@
         </div>
         <div class="cart-item__actions">
           <div class="cart-item__quantity" aria-label="Quantity">
-            <button type="button" data-cart-action="decrease" aria-label="Decrease quantity">−</button>
-            <span>${item.quantity}</span>
-            <button type="button" data-cart-action="increase" aria-label="Increase quantity">+</button>
+            <button type="button" data-cart-action="decrease" aria-label="Decrease quantity">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>
+            </button>
+            <span class="cart-item__count">${item.quantity}</span>
+            <button type="button" data-cart-action="increase" aria-label="Increase quantity">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
           </div>
           <button class="cart-item__remove" type="button" data-cart-action="remove">Remove</button>
         </div>
       </li>`).join("");
 
+    if (quantityChange) {
+      const changedRow = [...itemsList.querySelectorAll("[data-item-id]")]
+        .find((row) => row.dataset.itemId === quantityChange.id);
+      const changedButton = changedRow?.querySelector(`[data-cart-action="${quantityChange.action}"]`);
+      replayAnimation(changedButton, "is-quantity-pressed", 360);
+      replayAnimation(changedRow?.querySelector(".cart-item__count"), "is-quantity-changing", 420);
+      replayAnimation(changedRow?.querySelector(".cart-item__price"), `is-price-${quantityChange.direction}`, 480);
+      changedButton?.focus({ preventScroll: true });
+    }
+
     renderCheckoutSummary(subtotal);
   }
+
+  const removeCartItem = (item, row) => {
+    if (!row || row.dataset.removing === "true") return;
+    row.dataset.removing = "true";
+    row.querySelectorAll("button").forEach((button) => { button.disabled = true; });
+
+    let finished = false;
+    let fallbackTimer;
+    const finishRemoval = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(fallbackTimer);
+      items = items.filter((entry) => entry.id !== item.id);
+      save();
+      showRemovalNotice(item.name);
+      const nextControl = itemsList.querySelector("[data-cart-action='remove']")
+        || overlay.querySelector("[data-cart-close]");
+      nextControl?.focus({ preventScroll: true });
+    };
+
+    if (reduceMotion.matches || typeof row.animate !== "function") {
+      finishRemoval();
+      return;
+    }
+
+    const height = row.getBoundingClientRect().height;
+    row.style.boxSizing = "border-box";
+    row.style.height = `${height}px`;
+    row.style.minHeight = "0";
+    row.style.overflow = "hidden";
+
+    try {
+      const animation = row.animate([
+        { height: `${height}px`, opacity: 1, transform: "translateX(0) scale(1)", paddingBlock: "12px", borderBlockWidth: "1px" },
+        { height: "0px", opacity: 0, transform: "translateX(22px) scale(.98)", paddingBlock: "0px", borderBlockWidth: "0px" },
+      ], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+      animation.finished.then(finishRemoval, finishRemoval);
+      fallbackTimer = window.setTimeout(finishRemoval, 380);
+    } catch {
+      finishRemoval();
+    }
+  };
 
   const openCart = () => {
     previousFocus = document.activeElement;
@@ -162,11 +266,20 @@
     const item = items.find((entry) => entry.id === row?.dataset.itemId);
     if (!item) return;
 
-    if (action.dataset.cartAction === "increase") item.quantity += 1;
-    if (action.dataset.cartAction === "decrease") item.quantity -= 1;
-    if (action.dataset.cartAction === "remove" || item.quantity < 1) {
-      items = items.filter((entry) => entry.id !== item.id);
+    const cartAction = action.dataset.cartAction;
+    if (cartAction === "remove" || (cartAction === "decrease" && item.quantity === 1)) {
+      removeCartItem(item, row);
+      return;
     }
+    if (cartAction === "increase" || cartAction === "decrease") {
+      pendingQuantityChange = {
+        id: item.id,
+        action: cartAction,
+        direction: cartAction === "increase" ? "increasing" : "decreasing",
+      };
+    }
+    if (cartAction === "increase") item.quantity += 1;
+    if (cartAction === "decrease") item.quantity -= 1;
     save();
   });
 
@@ -209,6 +322,7 @@
       }
 
       save();
+      replayAnimation(button, "is-added");
       const feedback = productRoot.querySelector("[data-cart-feedback]");
       if (feedback) {
         clearTimeout(feedbackTimer);

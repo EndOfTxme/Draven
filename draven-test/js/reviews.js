@@ -4,6 +4,8 @@
   const list = document.querySelector("[data-review-list]");
   if (!productRoot || !form || !list) return;
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   const productId = productRoot.dataset.productId;
   if (!productId) return;
 
@@ -39,6 +41,15 @@
   const ratingLabels = ratingInputs.map((input) => input.closest(".review-rating__option"));
   let pendingDeleteId = "";
   let deleteTrigger = null;
+
+  const announceStatus = (message, success = false) => {
+    if (!status) return;
+    status.classList.remove("is-success");
+    status.textContent = message;
+    if (success && !reduceMotion.matches) {
+      requestAnimationFrame(() => status.classList.add("is-success"));
+    }
+  };
 
   const readReviews = () => {
     try {
@@ -146,7 +157,7 @@
     if (ratingNote) ratingNote.textContent = rating ? `${rating} out of 5 stars` : "Select a star rating";
   };
 
-  const render = (reviews = readReviews()) => {
+  const render = (reviews = readReviews(), animatedReviewId = "") => {
     const average = reviews.length
       ? reviews.reduce((total, review) => total + review.rating, 0) / reviews.length
       : 0;
@@ -164,7 +175,13 @@
     list.replaceChildren(...reviews
       .slice()
       .sort((first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt))
-      .map(makeReviewItem));
+      .map((review) => {
+        const item = makeReviewItem(review);
+        if (review.id === animatedReviewId) {
+          item.querySelector(".review")?.classList.add("review--entering");
+        }
+        return item;
+      }));
     if (emptyMessage) emptyMessage.hidden = reviews.length > 0;
     list.hidden = reviews.length === 0;
   };
@@ -189,32 +206,33 @@
     const rating = Number(form.querySelector('input[name="review-rating"]:checked')?.value);
     const comment = String(commentInput?.value || "").trim();
     if (!rating || rating < 1 || rating > 5 || !comment) {
-      status.textContent = "Choose a star rating and write a comment before posting.";
+      announceStatus("Choose a star rating and write a comment before posting.");
       return;
     }
 
     const reviews = readReviews();
-    reviews.push({
+    const postedReview = {
       id: createId(),
       author: "Anonymous User",
       authorId: reviewerId,
       rating,
       comment: comment.slice(0, 1000),
       createdAt: new Date().toISOString(),
-    });
+    };
+    reviews.push(postedReview);
 
     try {
       localStorage.setItem(storageKey, JSON.stringify(reviews));
     } catch {
-      status.textContent = "This browser could not save the review. Check its storage settings and try again.";
+      announceStatus("This browser could not save the review. Check its storage settings and try again.");
       return;
     }
 
     form.reset();
     if (characterCount) characterCount.value = "0";
     updateRatingChoice(0);
-    status.textContent = "Your review has been posted.";
-    render(reviews);
+    announceStatus("Your review has been posted.", true);
+    render(reviews, postedReview.id);
   });
 
   list.addEventListener("click", (event) => {
@@ -248,12 +266,37 @@
     try {
       localStorage.setItem(storageKey, JSON.stringify(remainingReviews));
     } catch {
-      status.textContent = "This browser could not delete the review. Check its storage settings and try again.";
+      announceStatus("This browser could not delete the review. Check its storage settings and try again.");
       return;
     }
 
-    status.textContent = "Your review has been deleted.";
-    render(remainingReviews);
+    const reviewNode = Array.from(list.querySelectorAll("[data-review-id]"))
+      .find((node) => node.dataset.reviewId === reviewId);
+    let removalFinished = false;
+    let removalFallback;
+    const finishRemoval = () => {
+      if (removalFinished) return;
+      removalFinished = true;
+      clearTimeout(removalFallback);
+      announceStatus("Your review has been deleted.", true);
+      render();
+      const nextFocus = list.querySelector("[data-delete-review]") || commentInput;
+      nextFocus?.focus({ preventScroll: true });
+    };
+
+    if (!reduceMotion.matches && reviewNode) {
+      reviewNode.classList.add("review--removing");
+      reviewNode.setAttribute("aria-busy", "true");
+      const onRemovalAnimationEnd = (event) => {
+        if (event.target !== reviewNode || event.animationName !== "review-item-exit") return;
+        reviewNode.removeEventListener("animationend", onRemovalAnimationEnd);
+        finishRemoval();
+      };
+      reviewNode.addEventListener("animationend", onRemovalAnimationEnd);
+      removalFallback = window.setTimeout(finishRemoval, 360);
+    } else {
+      finishRemoval();
+    }
   };
 
   cancelDeleteButton?.addEventListener("click", () => deleteDialog?.close("cancel"));
