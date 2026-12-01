@@ -30,7 +30,7 @@
   --glow-soft: rgb(141 58 60 / 0.7);
 
   /* Fonts (loaded from Google Fonts in each page's <head>) */
-  --font-logo: 'UnifrakturMaguntia', 'Old English Text MT', 'Times New Roman', serif;
+  --font-logo: 'Metal Mania', Georgia, 'Times New Roman', serif;
   --font-heading: 'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif;
   --font-body: 'Cormorant Garamond', Garamond, Georgia, 'Times New Roman', serif;
 
@@ -223,6 +223,10 @@ button {
    5. Typography
    ========================================================================== */
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  max-width: 100%;
   color: var(--camel);
   font: 400 clamp(2.75rem, 4.4vw, 4.375rem)/1 var(--font-logo);
   text-decoration: none;
@@ -230,9 +234,26 @@ button {
   transition: text-shadow 0.3s var(--ease);
 }
 
+.logo__crest {
+  width: auto;
+  height: 0.9em;
+  flex: none;
+  filter: drop-shadow(0 0 10px var(--glow));
+  transition: filter 0.3s var(--ease);
+}
+
+.logo__text {
+  display: inline-block;
+  letter-spacing: 0.01em;
+}
+
 .logo:hover {
   color: var(--camel);
   text-shadow: 0 0 24px var(--glow), 0 0 6px var(--glow-soft);
+}
+
+.logo:hover .logo__crest {
+  filter: drop-shadow(0 0 18px var(--glow)) drop-shadow(0 0 5px var(--glow-soft));
 }
 
 
