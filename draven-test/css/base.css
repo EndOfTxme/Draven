@@ -1046,17 +1046,17 @@ body.search-open {
   text-transform: uppercase;
 }
 
-/* Keep the social column title clearly visible with its icon links. */
-.site-footer h2#footer-socials {
-  display: block;
+/* Keep the social column title visible even when browser filters target social IDs. */
+.site-footer .footer-col--community > .footer-col__title--community {
+  display: block !important;
   position: relative;
   z-index: 3;
   min-height: 1.3em;
   margin: 0 0 8px;
-  color: var(--camel-light);
+  color: var(--camel) !important;
   font-size: 1rem;
-  visibility: visible;
-  opacity: 1;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 .footer-col__list {
