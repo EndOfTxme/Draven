@@ -105,83 +105,84 @@
         </div>
       </details>
 
+      <section class="order-history" data-order-history aria-labelledby="order-history-title" hidden>
+        <div class="order-history__heading">
+          <h2 id="order-history-title">Your orders</h2>
+          <p>Saved in this browser</p>
+        </div>
+        <div class="order-history__list" data-order-list></div>
+      </section>
+
 
       <!-- ======================= FORM ======================= -->
-      <form class="checkout-form" action="#" method="post" novalidate>
-
-        <!-- Contact -->
+      <form class="checkout-form" action="#" method="post" data-checkout-form>
         <fieldset class="form-section">
           <legend class="form-section__title">Contact</legend>
           <div class="form-grid">
             <div class="field">
-              <input class="field__input" type="email" id="email" name="email" autocomplete="email" required placeholder=" ">
+              <input class="field__input" type="email" id="email" name="email" autocomplete="email" placeholder=" " required>
               <label class="field__label" for="email">Email Address</label>
             </div>
-          </div>
-        </fieldset>
-
-        <!-- Shipping address -->
-        <fieldset class="form-section">
-          <legend class="form-section__title">Shipping address</legend>
-          <div class="form-grid form-grid--columns">
             <div class="field">
-              <input class="field__input" type="text" id="country" name="country" autocomplete="country-name" required placeholder=" ">
-              <label class="field__label" for="country">Country</label>
-            </div>
-            <div class="field">
-              <input class="field__input" type="text" id="first-name" name="first-name" autocomplete="given-name" required placeholder=" ">
-              <label class="field__label" for="first-name">First Name</label>
-            </div>
-            <div class="field">
-              <input class="field__input" type="text" id="last-name" name="last-name" autocomplete="family-name" required placeholder=" ">
-              <label class="field__label" for="last-name">Last Name</label>
-            </div>
-            <div class="field">
-              <input class="field__input" type="text" id="city" name="city" autocomplete="address-level2" required placeholder=" ">
-              <label class="field__label" for="city">City</label>
-            </div>
-            <div class="field">
-              <input class="field__input" type="text" id="state" name="state" autocomplete="address-level1" required placeholder=" ">
-              <label class="field__label" for="state">State</label>
-            </div>
-            <div class="field">
-              <input class="field__input" type="text" id="zip" name="zip" autocomplete="postal-code" required placeholder=" ">
-              <label class="field__label" for="zip">ZIP Code</label>
-            </div>
-            <div class="field">
-              <input class="field__input" type="tel" id="phone" name="phone" autocomplete="tel" required placeholder=" ">
+              <input class="field__input" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9 ()-]{7,20}" placeholder=" " required>
               <label class="field__label" for="phone">Phone Number</label>
             </div>
           </div>
         </fieldset>
 
-        <!-- Mode of payment -->
         <fieldset class="form-section">
-          <legend class="form-section__title">Mode of payment</legend>
-          <div class="choice-row">
-            <label class="choice">
-              <input class="choice__input" type="radio" name="payment" value="card" checked>
-              <span class="choice__box"><span class="choice__ring" aria-hidden="true"></span>Card</span>
-            </label>
-            <label class="choice">
-              <input class="choice__input" type="radio" name="payment" value="gcash">
-              <span class="choice__box"><span class="choice__ring" aria-hidden="true"></span>GCash</span>
-            </label>
-            <label class="choice">
-              <input class="choice__input" type="radio" name="payment" value="cod">
-              <span class="choice__box"><span class="choice__ring" aria-hidden="true"></span>Cash on delivery</span>
-            </label>
+          <legend class="form-section__title">Shipping address</legend>
+          <div class="form-grid form-grid--columns">
+            <div class="field"><input class="field__input" type="text" id="country" name="country" autocomplete="country-name" placeholder=" " required><label class="field__label" for="country">Country</label></div>
+            <div class="field"><input class="field__input" type="text" id="city" name="city" autocomplete="address-level2" placeholder=" " required><label class="field__label" for="city">City</label></div>
+            <div class="field"><input class="field__input" type="text" id="first-name" name="first-name" autocomplete="given-name" placeholder=" " required><label class="field__label" for="first-name">First Name</label></div>
+            <div class="field"><input class="field__input" type="text" id="address" name="address" autocomplete="street-address" placeholder=" " required><label class="field__label" for="address">Address</label></div>
+            <div class="field"><input class="field__input" type="text" id="last-name" name="last-name" autocomplete="family-name" placeholder=" " required><label class="field__label" for="last-name">Last Name</label></div>
+            <div class="field"><input class="field__input" type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder=" " required><label class="field__label" for="zip">ZIP Code</label></div>
+            <div class="field"><input class="field__input" type="text" id="province" name="province" autocomplete="address-level1" placeholder=" " required><label class="field__label" for="province">Province</label></div>
+            <div class="field"><input class="field__input" type="text" id="apartment" name="apartment" autocomplete="address-line2" placeholder=" "><label class="field__label" for="apartment">Apartment, suite, etc. (optional)</label></div>
           </div>
         </fieldset>
 
-        <!-- Continue and return -->
+        <fieldset class="form-section">
+          <legend class="form-section__title">Mode of payment</legend>
+          <div class="choice-row">
+            <label class="choice"><input class="choice__input" type="radio" name="payment" value="card" required checked><span class="choice__box"><span class="choice__ring" aria-hidden="true"></span>Card</span></label>
+            <label class="choice"><input class="choice__input" type="radio" name="payment" value="gcash"><span class="choice__box"><span class="choice__ring" aria-hidden="true"></span>GCash</span></label>
+            <label class="choice"><input class="choice__input" type="radio" name="payment" value="cod"><span class="choice__box"><span class="choice__ring" aria-hidden="true"></span>Cash on delivery</span></label>
+          </div>
+          <p class="payment-note">Demo checkout only: your selected payment method is saved with the order, but no payment is charged.</p>
+        </fieldset>
+
         <div class="checkout-actions">
-          <p class="checkout-form__status" role="alert" data-form-status></p>
-          <button class="btn btn--primary checkout-actions__continue" type="submit">Continue to shipping</button>
+          <p class="checkout-error" data-checkout-error role="alert" hidden></p>
+          <button class="btn btn--primary checkout-actions__continue" type="submit">Place order</button>
           <a class="back-link" href="#cart" data-return-to-cart>Return to cart</a>
         </div>
-
       </form>
+
+      <section class="order-confirmation" data-order-confirmation role="region" aria-label="Order notification" aria-live="polite" aria-atomic="true" hidden></section>
+
+      <dialog class="cancel-order-dialog" data-cancel-dialog aria-labelledby="cancel-order-title">
+        <form class="cancel-order-form" data-cancel-form>
+          <p class="cancel-order-dialog__eyebrow">Order cancellation</p>
+          <h2 id="cancel-order-title">Why are you cancelling?</h2>
+          <p class="cancel-order-dialog__copy">Your order will be marked as cancelled as soon as you confirm.</p>
+          <fieldset class="cancel-reasons"><legend>Select a cancellation reason</legend>
+            <label><input type="radio" name="cancel-reason" value="Need to change delivery address" required><span>Need to change delivery address</span></label>
+            <label><input type="radio" name="cancel-reason" value="Need to change payment method"><span>Need to change payment method</span></label>
+            <label><input type="radio" name="cancel-reason" value="I no longer want the item"><span>I no longer want the item</span></label>
+            <label><input type="radio" name="cancel-reason" value="I ordered by mistake"><span>I ordered by mistake</span></label>
+            <label><input type="radio" name="cancel-reason" value="Other"><span>Other reason</span></label>
+          </fieldset>
+          <label class="cancel-order-note" for="cancel-note">Additional note <span>(optional)</span></label>
+          <textarea id="cancel-note" name="cancel-note" rows="3" placeholder="Add any details that may help"></textarea>
+          <div class="cancel-order-dialog__actions">
+            <button class="btn btn--quiet" type="button" data-cancel-dismiss>Keep my order</button>
+            <button class="btn btn--primary" type="submit">Confirm cancellation</button>
+          </div>
+        </form>
+      </dialog>
 
     </div>
   </main>
