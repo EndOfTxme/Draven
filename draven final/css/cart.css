@@ -283,3 +283,73 @@ body.cart-open {
     justify-items: start;
   }
 }
+
+/* Cart motion and narrow viewport safeguards */
+.cart-link__count.is-pulsing { animation: cart-badge-pop 460ms cubic-bezier(.2,.8,.2,1) both; }
+.cart-overlay { animation: cart-backdrop-in 220ms ease-out both; }
+.cart-drawer {
+  box-sizing: border-box;
+  height: 100dvh;
+  max-height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  animation: cart-drawer-in 240ms var(--ease) both;
+}
+.cart-drawer__items { flex: 1 1 auto; min-height: 0; }
+.cart-drawer__footer { flex: 0 0 auto; }
+.cart-drawer__close { line-height: 0; }
+.cart-drawer__close svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.cart-drawer__checkout {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 12px 14px;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(.82rem, 3.6vw, 1rem);
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.cart-item__image { display: grid; overflow: hidden; place-items: center; }
+.cart-item__image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cart-item__price, [data-cart-subtotal] { display: inline-block; transform-origin: right center; }
+.cart-item__price.is-price-increasing, [data-cart-subtotal].is-price-increasing { animation: cart-price-rise 480ms cubic-bezier(.2,.8,.25,1) both; }
+.cart-item__price.is-price-decreasing, [data-cart-subtotal].is-price-decreasing { animation: cart-price-fall 480ms cubic-bezier(.2,.8,.25,1) both; }
+.cart-item__quantity button.is-quantity-pressed { animation: cart-quantity-press 360ms cubic-bezier(.2,.8,.25,1) both; }
+.cart-item__count.is-quantity-changing { animation: cart-count-pop 420ms cubic-bezier(.2,.8,.25,1) both; }
+.cart-item.is-removing { animation: cart-item-remove 300ms cubic-bezier(.2,.8,.2,1) both; pointer-events: none; }
+.cart-item { animation: cart-item-enter 300ms cubic-bezier(.2,.8,.2,1) both; }
+.cart-feedback.is-visible::before { animation: cart-check-pop 420ms cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes cart-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cart-drawer-in { from { transform: translateX(28px); opacity: .75; } 72% { transform: translateX(-3px); opacity: 1; } to { transform: translateX(0); opacity: 1; } }
+@keyframes cart-badge-pop { 0% { transform: scale(.65); } 68% { transform: scale(1.24); } to { transform: scale(1); } }
+@keyframes cart-price-rise { 0% { opacity: .55; transform: translateY(7px) scale(.9); } 68% { opacity: 1; transform: translateY(-1px) scale(1.06); text-shadow: 0 0 12px rgb(198 179 154 / 35%); } to { opacity: 1; transform: translateY(0) scale(1); text-shadow: 0 0 0 transparent; } }
+@keyframes cart-price-fall { 0% { opacity: .6; transform: translateY(-6px) scale(1.06); } 72% { opacity: 1; transform: translateY(1px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); text-shadow: 0 0 0 transparent; } }
+@keyframes cart-quantity-press { 0% { transform: scale(1); } 42% { transform: scale(.86); box-shadow: 0 0 0 5px rgb(198 179 154 / 16%); } 76% { transform: scale(1.09); } to { transform: scale(1); box-shadow: 0 0 0 0 transparent; } }
+@keyframes cart-count-pop { 0% { opacity: .55; transform: scale(.7); } 68% { opacity: 1; transform: scale(1.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes cart-item-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cart-item-remove { to { opacity: 0; transform: translateX(18px) scale(.98); } }
+@keyframes cart-check-pop { 0% { transform: scale(.55) rotate(-24deg); } 72% { transform: scale(1.16) rotate(5deg); } to { transform: scale(1) rotate(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-overlay, .cart-drawer, .cart-link__count.is-pulsing, .cart-item,
+  .cart-item.is-removing, .cart-item__quantity button.is-quantity-pressed,
+  .cart-item__count.is-quantity-changing, .cart-item__price.is-price-increasing,
+  .cart-item__price.is-price-decreasing, [data-cart-subtotal].is-price-increasing,
+  [data-cart-subtotal].is-price-decreasing, .cart-feedback.is-visible::before {
+    animation: none !important;
+  }
+}
