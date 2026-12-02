@@ -1,0 +1,371 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product — Draven</title>
+  <meta name="description" content="Product details, options and reviews at Draven.">
+  <meta name="theme-color" content="#361319">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&family=UnifrakturCook:wght@700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/product-base.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/cart.css">
+
+  <!-- catalog.js first: it holds the product data the other scripts read -->
+  <script src="js/base.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/product-detail.js" defer></script>
+  <script src="js/reviews.js" defer></script>
+  <script src="js/carousel-controls.js" defer></script>
+  <script src="js/search-panel.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+
+<body class="page-product">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Rectangular placeholders reused on this page. -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <symbol class="arch-shape" id="arch-tall" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M0 0H100V100H0Z" />
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 2.4l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.8 5.8 21.4l1.6-7L2 9.7l7.1-.7z" />
+    </symbol>
+  </svg>
+
+
+<!-- ======================= HEADER ======================= -->
+    <header class="site-header">
+        <div class="site-header__inner">
+
+            <a class="logo" href="home.html" aria-label="Draven, home">Draven</a>
+
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="site-nav__menu nav-menu">
+                    <li>
+                        <button id="menu-close-button" class="fas fa-times" type="button" aria-label="Close menu"></button>
+                    </li>
+                    <li class="nav-item"><a href="home.html#home" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="home.html#about" class="nav-link">About Us</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link active" aria-current="page">Products</a></li>
+                    <li class="nav-item"><a href="home.html#gallery" class="nav-link">Gallery</a></li>
+                    <li class="nav-item"><a href="home.html#reviews" class="nav-link">Reviews</a></li>
+                    <li class="nav-item"><a href="home.html#contact" class="nav-link">Contacts</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-header__actions">
+                <button class="search search__trigger" type="button" aria-label="Open search" aria-haspopup="dialog" aria-controls="search-overlay">
+                    <svg viewBox="0 0 24 30" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+                        <circle cx="9.5" cy="9.5" r="7" stroke-width="3.2" />
+                        <path d="M14.8 15.3 22.2 26" stroke-width="3.6" stroke-linecap="round" />
+                    </svg>
+                    <span class="search__trigger-text">Search</span>
+                </button>
+
+                <a class="cart-link" href="#cart" aria-label="View cart" aria-haspopup="dialog" aria-controls="cart-overlay" aria-expanded="false">
+                    <svg viewBox="0 0 43.68 36.65" aria-hidden="true" focusable="false">
+                        <path d="M41.6921 2 39.1976 24.7626a2.5 2.5 0 0 1-2.4881 2.7821H19.0095a2.5 2.5 0 0 1-2.4289-1.8716L11.1624 3.4715A2.5 2.5 0 0 0 9.2335 2H0" fill="none" stroke="currentColor" stroke-width="4" />
+                        <ellipse cx="20.1736" cy="33.7637" rx="2.69" ry="2.89" fill="currentColor" />
+                        <ellipse cx="36.3125" cy="33.7637" rx="2.69" ry="2.89" fill="currentColor" />
+                    </svg>
+                    <span class="cart-link__count" data-cart-count hidden aria-hidden="true">0</span>
+                </a>
+
+                <button id="menu-open-button" class="fas fa-bars" type="button" aria-label="Open menu"></button>
+            </div>
+
+        </div>
+    </header>
+    
+<main id="main" class="container product">
+    <div class="product__layout">
+
+      <!-- Left column: gallery and related products -->
+      <div class="product__col product__col--left">
+
+        <!-- ======================= GALLERY (styled like Related products) ======================= -->
+        <section class="panel gallery" aria-labelledby="gallery-title">
+          <h2 class="section-title section-title--sm" id="gallery-title">Gallery</h2>
+          <output class="gallery__counter" aria-live="polite" aria-atomic="true">1/4</output>
+
+          <div class="carousel gallery__carousel" id="product-gallery" role="region" aria-label="Product images" tabindex="0">
+            <ul class="carousel__track gallery__track">
+              <li class="carousel__item gallery__tile" id="gallery-frame-1"><div class="gallery__image" role="img" aria-label="Product image 1 (placeholder)"></div></li>
+              <li class="carousel__item gallery__tile" id="gallery-frame-2"><div class="gallery__image" role="img" aria-label="Product image 2 (placeholder)"></div></li>
+              <li class="carousel__item gallery__tile" id="gallery-frame-3"><div class="gallery__image" role="img" aria-label="Product image 3 (placeholder)"></div></li>
+              <li class="carousel__item gallery__tile" id="gallery-frame-4"><div class="gallery__image" role="img" aria-label="Product image 4 (placeholder)"></div></li>
+            </ul>
+          </div>
+
+          <nav class="carousel-nav gallery__nav" aria-label="Product gallery: previous or next">
+            <a class="carousel-nav__arrow carousel-nav__arrow--prev" href="#gallery-frame-1" aria-label="Previous image"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6 8 12l8 6" /></svg></a>
+            <a class="carousel-nav__arrow carousel-nav__arrow--next" href="#gallery-frame-4" aria-label="Next image"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6 8 6-8 6" /></svg></a>
+          </nav>
+        </section>
+
+        <!-- ======================= RELATED PRODUCTS ======================= -->
+        <section class="panel related" aria-labelledby="related-title">
+          <h2 class="section-title section-title--sm" id="related-title">More from this collection</h2>
+
+          <div class="carousel" id="related-carousel" role="region" aria-label="Related products">
+            <ul class="carousel__track">
+              <li class="carousel__item" id="related-item-1">
+                <a class="related__card" href="product.html?id=mourning-rose-blouse">
+                  <div class="tile tile--filled">
+                    <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                    <img src="assets/top-1.svg" alt="Black and wine velvet blouse with lace sleeves" loading="lazy">
+                  </div>
+                  <span class="related__name">Mourning Rose Blouse</span>
+                </a>
+              </li>
+              <li class="carousel__item" id="related-item-2">
+                <a class="related__card" href="product.html?id=rosary-platform-heels">
+                  <div class="tile tile--filled">
+                    <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                    <img src="assets/shoes-1.svg" alt="Burgundy velvet platform heels" loading="lazy">
+                  </div>
+                  <span class="related__name">Rosary Platform Heels</span>
+                </a>
+              </li>
+              <li class="carousel__item" id="related-item-3">
+                <a class="related__card" href="product.html?id=skull-buckle-boots">
+                  <div class="tile tile--filled">
+                    <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                    <img src="assets/shoes-3.svg" alt="Black skull-buckle boots" loading="lazy">
+                  </div>
+                  <span class="related__name">Skull Buckle Boots</span>
+                </a>
+              </li>
+              <li class="carousel__item" id="related-item-4">
+                <a class="related__card" href="product.html?id=vesper-velvet-jacket">
+                  <div class="tile tile--filled">
+                    <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                    <img src="assets/top-3.svg" alt="Red velvet jacket with lace cuffs" loading="lazy">
+                  </div>
+                  <span class="related__name">Vesper Velvet Jacket</span>
+                </a>
+              </li>
+              <li class="carousel__item" id="related-item-5">
+                <a class="related__card" href="product.html?id=crimson-lace-boots">
+                  <div class="tile tile--filled">
+                    <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                    <img src="assets/shoes-2.svg" alt="Red lace ankle boots" loading="lazy">
+                  </div>
+                  <span class="related__name">Crimson Lace Boots</span>
+                </a>
+              </li>
+              <li class="carousel__item" id="related-item-6">
+                <a class="related__card" href="product.html?id=lace-sleeve-velvet-top">
+                  <div class="tile tile--filled">
+                    <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
+                    <img src="assets/top-2.svg" alt="Wine velvet top with lace sleeves" loading="lazy">
+                  </div>
+                  <span class="related__name">Lace Sleeve Velvet Top</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="carousel-nav related__nav" aria-label="Related products: previous or next">
+            <a class="carousel-nav__arrow carousel-nav__arrow--prev" href="#related-item-1" aria-label="Previous related product"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6 8 12l8 6" /></svg></a>
+            <a class="carousel-nav__arrow carousel-nav__arrow--next" href="#related-item-6" aria-label="Next related product"><svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6 8 6-8 6" /></svg></a>
+          </nav>
+
+          <p class="related__text">A curated ritual of lace, steel, and velvet. Our latest collection is designed for the quietly defiant—those who dress like they mean it. Step into the shadows and wear the darkness.</p>
+        </section>
+
+        <!-- ======================= CALL TO ACTION (small screens only) ======================= -->
+        <section class="panel cta" aria-labelledby="cta-title">
+          <h2 class="cta__title" id="cta-title">Lorem ipsum</h2>
+          <a class="btn" href="home.html">Explore</a>
+        </section>
+
+      </div>
+
+
+      <!-- Right column: product details and reviews -->
+      <div class="product__col product__col--right">
+
+        <!-- ======================= PRODUCT DETAILS ======================= -->
+        <section class="panel details" aria-labelledby="product-title" data-product-purchase data-product-id="nocturne-dress" data-product-name="Nocturne Dress" data-product-price="249900">
+          <div class="details__head">
+            <h1 class="details__title" id="product-title">Nocturne Dress</h1>
+            <div class="stars" data-product-rating-stars role="img" aria-label="No reviews yet">
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+            </div>
+          </div>
+
+          <p class="details__price">₱2,499</p>
+          <p class="details__text">Midnight-black lace over a fitted bodice, with a floor-length skirt that moves like smoke. Corset-style lacing at the back and delicate bell sleeves.</p>
+
+          <form class="options" action="checkout.html" method="get" data-buy-now>
+
+            <fieldset class="options__group">
+              <legend class="options__legend">Size</legend>
+              <div class="options__row">
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="size" value="s" checked>
+                  <span class="option__box">S</span>
+                </label>
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="size" value="m">
+                  <span class="option__box">M</span>
+                </label>
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="size" value="l">
+                  <span class="option__box">L</span>
+                </label>
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="size" value="xl">
+                  <span class="option__box">XL</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="options__group">
+              <legend class="options__legend">Color</legend>
+              <div class="options__row">
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="color" value="black">
+                  <span class="option__box option__box--color swatch-1"><span class="visually-hidden">Black</span></span>
+                </label>
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="color" value="wine">
+                  <span class="option__box option__box--color swatch-2"><span class="visually-hidden">Wine</span></span>
+                </label>
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="color" value="rubine">
+                  <span class="option__box option__box--color swatch-3"><span class="visually-hidden">Rubine</span></span>
+                </label>
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="color" value="crimson">
+                  <span class="option__box option__box--color swatch-4"><span class="visually-hidden">Crimson</span></span>
+                </label>
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="color" value="boho">
+                  <span class="option__box option__box--color swatch-5"><span class="visually-hidden">Boho</span></span>
+                </label>
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="color" value="camel" checked>
+                  <span class="option__box option__box--color swatch-6"><span class="visually-hidden">Camel</span></span>
+                </label>
+                <label class="option">
+                  <input class="option__input visually-hidden" type="radio" name="color" value="bone">
+                  <span class="option__box option__box--color swatch-7"><span class="visually-hidden">Bone</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button class="btn btn--primary btn--block details__checkout" type="submit">Check out</button>
+            <button class="btn btn--block details__add-to-cart" type="button" data-add-to-cart>Add to cart</button>
+            <p class="cart-feedback" data-cart-feedback role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <!-- ======================= REVIEWS ======================= -->
+        <section class="panel reviews" aria-labelledby="reviews-title">
+          <h2 class="section-title" id="reviews-title">Reviews</h2>
+
+          <div class="rating">
+            <div class="stars stars--lg" data-review-average-stars role="img" aria-label="No reviews yet">
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+              <svg class="is-unfilled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+            </div>
+            <p class="rating__score" data-review-average>0.0 Average Rating</p>
+            <p class="rating__count" data-review-count>No reviews yet</p>
+          </div>
+
+          <form class="review-form" data-review-form>
+            <div class="review-form__intro">
+              <h3 class="review-form__title">Leave a review</h3>
+              <p class="review-form__identity">Posting as <strong>Anonymous User</strong></p>
+            </div>
+
+            <fieldset class="review-form__rating">
+              <legend>Your rating</legend>
+              <div class="review-rating" role="radiogroup" aria-label="Choose a star rating">
+                <label class="review-rating__option" aria-label="1 star">
+                  <input class="visually-hidden" type="radio" name="review-rating" value="1" required>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+                </label>
+                <label class="review-rating__option" aria-label="2 stars">
+                  <input class="visually-hidden" type="radio" name="review-rating" value="2" required>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+                </label>
+                <label class="review-rating__option" aria-label="3 stars">
+                  <input class="visually-hidden" type="radio" name="review-rating" value="3" required>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+                </label>
+                <label class="review-rating__option" aria-label="4 stars">
+                  <input class="visually-hidden" type="radio" name="review-rating" value="4" required>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+                </label>
+                <label class="review-rating__option" aria-label="5 stars">
+                  <input class="visually-hidden" type="radio" name="review-rating" value="5" required>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#star" /></svg>
+                </label>
+              </div>
+              <p class="review-form__rating-note" data-review-rating-note>Select a star rating</p>
+            </fieldset>
+
+            <label class="review-form__comment">
+              <span>Your comment</span>
+              <textarea name="review-comment" rows="4" maxlength="1000" placeholder="Share what you think about this product..." required></textarea>
+              <span class="review-form__counter"><output data-review-character-count>0</output>/1000</span>
+            </label>
+
+            <button class="btn btn--primary review-form__submit" type="submit">Post review</button>
+            <p class="review-form__status" data-review-status role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="review-list__empty" data-review-empty>No reviews yet. Be the first to share your thoughts.</p>
+          <ul class="review-list" data-review-list aria-label="Customer reviews"></ul>
+        </section>
+
+        <dialog class="review-delete-dialog" data-review-delete-dialog aria-labelledby="review-delete-title" aria-describedby="review-delete-description">
+          <div class="review-delete-dialog__frame">
+            <p class="review-delete-dialog__eyebrow">Review management</p>
+            <h2 id="review-delete-title">Delete this review?</h2>
+            <p id="review-delete-description">Your review and star rating will be removed from this product. This action cannot be undone.</p>
+            <div class="review-delete-dialog__actions">
+              <button class="review-delete-dialog__keep" type="button" data-review-delete-cancel autofocus>Keep review</button>
+              <button class="review-delete-dialog__confirm" type="button" data-review-delete-confirm>Delete review</button>
+            </div>
+          </div>
+        </dialog>
+
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer site-footer--legal-only">
+    <p class="legal">&copy; Draven 2026</p>
+
+    <img class="cobweb cobweb--left" src="assets/cobweb.svg" alt="" width="85" height="85" aria-hidden="true">
+  </footer>
+
+</body>
+
+</html>
