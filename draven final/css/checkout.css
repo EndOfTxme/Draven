@@ -86,8 +86,8 @@
 
 @media (max-width: 720px) {
   .checkout__bats {
-    width: min(360px, 88vw);
-    margin: 0 4vw 0.75rem auto;
+    width: min(360px, 100%);
+    margin: 0 0 0.75rem auto;
   }
 }
 
@@ -628,12 +628,36 @@
 }
 
 @media (max-width: 480px) {
+  .page-checkout .container {
+    padding-inline: clamp(12px, 4vw, var(--gutter));
+  }
+
   .checkout-panel {
+    padding: 1.5rem 1rem 2rem;
     border-radius: var(--radius-l);
   }
 
   .checkout-panel::before {
     border-radius: calc(var(--radius-l) - 5px);
+  }
+
+  .form-grid,
+  .form-grid--columns {
+    gap: 12px;
+  }
+
+  .field__input {
+    height: 54px;
+    padding-inline: 14px;
+  }
+
+  .field__label {
+    left: 15px;
+    max-width: calc(100% - 30px);
+  }
+
+  .footer-links {
+    padding-left: 64px;
   }
 }
 

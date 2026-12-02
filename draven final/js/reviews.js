@@ -9,6 +9,16 @@
   const productId = productRoot.dataset.productId;
   if (!productId) return;
 
+  const sampleReviews = (window.findDravenProduct?.(productId)?.sampleReviews || []).map((review) => ({
+    id: String(review.id),
+    author: String(review.author || "Sample customer"),
+    authorId: "",
+    rating: Math.min(5, Math.max(1, Math.round(Number(review.rating) || 0))),
+    comment: String(review.comment || "").trim().slice(0, 1000),
+    createdAt: "",
+    isSample: true,
+  })).filter((review) => review.comment && review.rating > 0);
+
   const storageKey = `draven-product-reviews-v1:${productId}`;
   const reviewerStorageKey = "draven-anonymous-reviewer-v1";
   const createId = () => globalThis.crypto?.randomUUID?.()
@@ -118,20 +128,26 @@
     author.textContent = review.author;
     identity.append(author, makeReviewStars(review.rating));
 
-    const date = document.createElement("time");
-    date.className = "review__date";
-    const timestamp = Date.parse(review.createdAt);
-    if (Number.isFinite(timestamp)) {
-      const dateValue = new Date(timestamp);
-      date.dateTime = dateValue.toISOString();
-      date.textContent = new Intl.DateTimeFormat("en-PH", { dateStyle: "medium" }).format(dateValue);
-    } else {
-      date.textContent = "Just now";
-    }
-
     const actions = document.createElement("div");
     actions.className = "review__actions";
-    actions.append(date);
+    if (review.isSample) {
+      const sampleLabel = document.createElement("span");
+      sampleLabel.className = "review__sample-label";
+      sampleLabel.textContent = "Sample review";
+      actions.append(sampleLabel);
+    } else {
+      const date = document.createElement("time");
+      date.className = "review__date";
+      const timestamp = Date.parse(review.createdAt);
+      if (Number.isFinite(timestamp)) {
+        const dateValue = new Date(timestamp);
+        date.dateTime = dateValue.toISOString();
+        date.textContent = new Intl.DateTimeFormat("en-PH", { dateStyle: "medium" }).format(dateValue);
+      } else {
+        date.textContent = "Just now";
+      }
+      actions.append(date);
+    }
     if (review.authorId === reviewerId) {
       const deleteButton = document.createElement("button");
       deleteButton.className = "review__delete";
@@ -157,7 +173,9 @@
     if (ratingNote) ratingNote.textContent = rating ? `${rating} out of 5 stars` : "Select a star rating";
   };
 
-  const render = (reviews = readReviews(), animatedReviewId = "") => {
+  const getVisibleReviews = () => [...sampleReviews, ...readReviews()];
+
+  const render = (reviews = getVisibleReviews(), animatedReviewId = "") => {
     const average = reviews.length
       ? reviews.reduce((total, review) => total + review.rating, 0) / reviews.length
       : 0;
@@ -174,7 +192,7 @@
 
     list.replaceChildren(...reviews
       .slice()
-      .sort((first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt))
+      .sort((first, second) => (Date.parse(second.createdAt) || 0) - (Date.parse(first.createdAt) || 0))
       .map((review) => {
         const item = makeReviewItem(review);
         if (review.id === animatedReviewId) item.querySelector(".review")?.classList.add("review--entering");
@@ -229,7 +247,7 @@
     if (characterCount) characterCount.value = "0";
     updateRatingChoice(0);
     announceStatus("Your review has been posted.", true);
-    render(reviews, reviews[reviews.length - 1].id);
+    render(getVisibleReviews(), reviews[reviews.length - 1].id);
   });
 
   list.addEventListener("click", (event) => {
@@ -276,7 +294,7 @@
       removalFinished = true;
       clearTimeout(removalFallback);
       announceStatus("Your review has been deleted.", true);
-      render(remainingReviews);
+      render([...sampleReviews, ...remainingReviews]);
       (list.querySelector("[data-delete-review]") || commentInput)?.focus({ preventScroll: true });
     };
 

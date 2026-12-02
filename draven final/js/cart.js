@@ -35,6 +35,9 @@
   let items = readCart();
   let previousFocus = null;
   let feedbackTimer;
+  let closingCart = false;
+  let closeAnimationTimer = null;
+  let closeAnimationEndHandler = null;
   const animationTimers = new WeakMap();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let lastRenderedCount = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -78,6 +81,23 @@
   const emptyMessage = overlay.querySelector("[data-cart-empty]");
   const subtotalNode = overlay.querySelector("[data-cart-subtotal]");
   const checkoutLink = overlay.querySelector("[data-cart-checkout]");
+
+  const finishClosingCart = () => {
+    if (!closingCart) return;
+    closingCart = false;
+    window.clearTimeout(closeAnimationTimer);
+    closeAnimationTimer = null;
+    if (closeAnimationEndHandler) {
+      drawer.removeEventListener("animationend", closeAnimationEndHandler);
+      closeAnimationEndHandler = null;
+    }
+    overlay.hidden = true;
+    overlay.classList.remove("is-closing");
+    drawer.classList.remove("is-closing");
+    document.body.classList.remove("cart-open");
+    previousFocus?.focus();
+  };
+
   const currencyFormat = new Intl.NumberFormat("en-PH", {
     style: "currency",
     currency: "PHP",
@@ -153,6 +173,14 @@
   }
 
   const openCart = () => {
+    window.clearTimeout(closeAnimationTimer);
+    if (closeAnimationEndHandler) {
+      drawer.removeEventListener("animationend", closeAnimationEndHandler);
+      closeAnimationEndHandler = null;
+    }
+    closingCart = false;
+    overlay.classList.remove("is-closing");
+    drawer.classList.remove("is-closing");
     previousFocus = document.activeElement;
     overlay.hidden = false;
     document.body.classList.add("cart-open");
@@ -161,10 +189,20 @@
   };
 
   const closeCart = () => {
-    overlay.hidden = true;
-    document.body.classList.remove("cart-open");
+    if (overlay.hidden || closingCart) return;
+    closingCart = true;
     cartLink.setAttribute("aria-expanded", "false");
-    previousFocus?.focus();
+    if (reduceMotion.matches) {
+      finishClosingCart();
+      return;
+    }
+    overlay.classList.add("is-closing");
+    drawer.classList.add("is-closing");
+    closeAnimationEndHandler = (event) => {
+      if (event.target === drawer && event.animationName === "cart-drawer-out") finishClosingCart();
+    };
+    drawer.addEventListener("animationend", closeAnimationEndHandler);
+    closeAnimationTimer = window.setTimeout(finishClosingCart, 320);
   };
 
   cartLink.addEventListener("click", (event) => {

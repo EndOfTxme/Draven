@@ -309,6 +309,40 @@ body.cart-open {
   }
 }
 
+@media (max-width: 360px) {
+  .cart-drawer {
+    padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .cart-drawer__header {
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+
+  .cart-drawer__title {
+    font-size: 1.35rem;
+  }
+
+  .cart-item {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .cart-item__image {
+    width: 48px;
+  }
+
+  .cart-item__name {
+    font-size: 0.98rem;
+    overflow-wrap: anywhere;
+  }
+
+  .cart-item__quantity {
+    gap: 7px;
+  }
+}
+
 /* Cart motion and narrow viewport safeguards */
 .cart-link__count.is-pulsing { animation: cart-badge-pop 460ms cubic-bezier(.2,.8,.2,1) both; }
 .cart-overlay { animation: cart-backdrop-in 220ms ease-out both; }
@@ -319,6 +353,14 @@ body.cart-open {
   min-height: 0;
   overflow: hidden;
   animation: cart-drawer-in 240ms var(--ease) both;
+}
+.cart-overlay.is-closing {
+  pointer-events: none;
+  animation: cart-backdrop-out 220ms ease-in both;
+}
+.cart-drawer.is-closing {
+  pointer-events: none;
+  animation: cart-drawer-out 240ms var(--ease) both;
 }
 .cart-drawer__items { flex: 1 1 auto; min-height: 0; }
 .cart-drawer__footer { flex: 0 0 auto; }
@@ -359,7 +401,9 @@ body.cart-open {
 .cart-feedback.is-visible::before { animation: cart-check-pop 420ms cubic-bezier(.2,.8,.2,1) both; }
 
 @keyframes cart-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cart-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes cart-drawer-in { from { transform: translateX(28px); opacity: .75; } 72% { transform: translateX(-3px); opacity: 1; } to { transform: translateX(0); opacity: 1; } }
+@keyframes cart-drawer-out { from { transform: translateX(0); opacity: 1; } to { transform: translateX(32px); opacity: 0; } }
 @keyframes cart-badge-pop { 0% { transform: scale(.65); } 68% { transform: scale(1.24); } to { transform: scale(1); } }
 @keyframes cart-button-added { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgb(198 179 154 / 0%); } 42% { transform: scale(.975); box-shadow: 0 0 0 5px rgb(198 179 154 / 18%); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgb(198 179 154 / 0%); } }
 @keyframes cart-price-rise { 0% { opacity: .55; transform: translateY(7px) scale(.9); } 68% { opacity: 1; transform: translateY(-1px) scale(1.06); text-shadow: 0 0 12px rgb(198 179 154 / 35%); } to { opacity: 1; transform: translateY(0) scale(1); text-shadow: 0 0 0 transparent; } }

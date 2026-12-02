@@ -106,6 +106,7 @@
       const size = dialog.querySelector('input[name="size"]:checked')?.value || "one size";
       const color = dialog.querySelector('input[name="color"]:checked')?.value || "black";
       fullDetails.href = `product-details.html?${new URLSearchParams({ id: dialog.dataset.productId, size, color })}`;
+      dialog.close();
     }
   });
 })();

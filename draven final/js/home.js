@@ -13,7 +13,14 @@
   const maxScroll = () => track.scrollWidth - track.clientWidth;
 
   function buildDots() {
-    pages = Math.max(1, Math.ceil(track.scrollWidth / track.clientWidth - 0.05));
+    const cards = [...track.querySelectorAll('.product-card')];
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const firstCard = cards[0];
+    const cardPitch = firstCard ? firstCard.getBoundingClientRect().width + gap : 0;
+    const visibleCards = cardPitch
+      ? Math.max(1, Math.round((track.clientWidth + gap) / cardPitch))
+      : 1;
+    pages = Math.max(1, Math.ceil(cards.length / visibleCards));
     dotsEl.innerHTML = '';
     for (let i = 0; i < pages; i++) {
       const dot = document.createElement('button');
