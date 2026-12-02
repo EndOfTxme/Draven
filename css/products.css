@@ -1,0 +1,131 @@
+/* ======================= ALL PRODUCTS PAGE ======================= */
+.catalog {
+  padding: 2rem 0 clamp(4rem, 10vh, 6rem);
+}
+
+.catalog__title {
+  margin: 0 0 1.5rem;
+  font-family: var(--nav-font);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-shadow: 0 0 25px rgba(241, 223, 200, 0.25);
+}
+
+/* ---------- result count + filters ---------- */
+.catalog__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-block: 1px solid var(--line);
+  font-family: var(--nav-font);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+.catalog__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.catalog__filter {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--sand);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.catalog__filter:hover,
+.catalog__filter:focus-visible,
+.catalog__filter.is-active {
+  background: var(--sand);
+  color: var(--panel);
+}
+
+/* ---------- hairline grid ---------- */
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--line);
+}
+
+.catalog-card {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog-card a {
+  display: block;
+  padding: 1.5rem 1rem 1.25rem;
+  text-align: center;
+}
+
+.catalog-card__media {
+  display: grid;
+  place-items: center;
+  height: clamp(200px, 30vh, 320px);
+  margin-bottom: 1rem;
+}
+
+.catalog-card__media img {
+  width: auto;
+  max-width: 85%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.45));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.catalog-card a:hover .catalog-card__media img,
+.catalog-card a:focus-visible .catalog-card__media img {
+  transform: translateY(-6px);
+  filter:
+    drop-shadow(0 16px 14px rgba(163, 38, 47, 0.55))
+    drop-shadow(0 0 16px rgba(255, 255, 255, 0.35));
+}
+
+.catalog-card__name {
+  margin: 0 0 0.3rem;
+  font-family: var(--nav-font);
+  font-weight: 400;
+  font-size: 1rem;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: #f6e6d2;
+}
+
+.catalog-card__price {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.1rem;
+  color: #a3585e;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .catalog__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-card__media img,
+  .catalog__filter {
+    transition: none;
+  }
+}

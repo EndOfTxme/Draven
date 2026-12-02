@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draven — Dress like the night</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@400;500&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <!-- ======================= HEADER ======================= -->
+    <header class="site-header">
+        <div class="site-header__inner">
+
+            <a class="logo" href="#home" aria-label="Draven, home">Draven</a>
+
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="site-nav__menu nav-menu">
+                    <li>
+                        <button id="menu-close-button" class="fas fa-times" type="button" aria-label="Close menu"></button>
+                    </li>
+                    <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">About Us</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li class="nav-item"><a href="#reviews" class="nav-link">Reviews</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contacts</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-header__actions">
+                <button class="search search__trigger" type="button" aria-label="Open search" aria-haspopup="dialog" aria-controls="search-overlay">
+                    <svg viewBox="0 0 24 30" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+                        <circle cx="9.5" cy="9.5" r="7" stroke-width="3.2" />
+                        <path d="M14.8 15.3 22.2 26" stroke-width="3.6" stroke-linecap="round" />
+                    </svg>
+                    <span class="search__trigger-text">Search</span>
+                </button>
+
+                <a class="cart-link" href="#cart" aria-label="View cart" aria-haspopup="dialog" aria-controls="cart-overlay" aria-expanded="false">
+                    <svg viewBox="0 0 43.68 36.65" aria-hidden="true" focusable="false">
+                        <path d="M41.6921 2 39.1976 24.7626a2.5 2.5 0 0 1-2.4881 2.7821H19.0095a2.5 2.5 0 0 1-2.4289-1.8716L11.1624 3.4715A2.5 2.5 0 0 0 9.2335 2H0" fill="none" stroke="currentColor" stroke-width="4" />
+                        <ellipse cx="20.1736" cy="33.7637" rx="2.69" ry="2.89" fill="currentColor" />
+                        <ellipse cx="36.3125" cy="33.7637" rx="2.69" ry="2.89" fill="currentColor" />
+                    </svg>
+                    <span class="cart-link__count" data-cart-count hidden aria-hidden="true">0</span>
+                </a>
+
+                <button id="menu-open-button" class="fas fa-bars" type="button" aria-label="Open menu"></button>
+            </div>
+
+        </div>
+    </header>
+
+<main>
+        <!-- ======================= HERO ======================= -->
+        <section class="hero-section" id="home">
+            <img src="assets/hero-picture.jpg" alt="Woman in a white gown lying on a gothic staircase holding red roses" class="hero-bg">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <h1 class="hero-wordmark" aria-label="Draven">DRAVEN</h1>
+
+                <div class="hero-details">
+                    <h2 class="hero-kicker">Dress like the night.</h2>
+                    <p class="description">
+                        There is beauty in the macabre. At DRAVEN, we believe that style is a ritual.
+                        We curate pieces that speak to the soul: intricate lace, flowing silhouettes,
+                        and hardware that bites back. Embrace the mystery. Wear the darkness.
+                    </p>
+                    <a href="#products" class="button hero-pill">Shop Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= ABOUT ======================= -->
+        <section class="about-section" id="about">
+            <!-- decorative sparkles -->
+            <span class="spark spark--tl" aria-hidden="true"></span>
+            <span class="spark spark--tr" aria-hidden="true"></span>
+            <span class="spark spark--ml" aria-hidden="true"></span>
+            <span class="spark spark--mr" aria-hidden="true"></span>
+
+            <div class="about-rose-wrap">
+                <img src="assets/white-rose.png" alt="A white rose" class="about-rose" loading="lazy">
+            </div>
+
+            <div class="about-centered">
+                <p class="about-label">About Draven</p>
+                <h2 class="about-heading">We don't follow the light. We define the dark.</h2>
+
+                <p class="about-text">
+                    DRAVEN was born from a simple frustration: goth fashion was either too generic,
+                    too fragile, or too hard to find in one place. We wanted a home for the ones who
+                    dress like they mean it — the lace-and-leather loyalists, the midnight romantics,
+                    the quietly defiant. So we built one.
+                </p>
+
+                <div class="social-link-list">
+                    <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= PRODUCTS ======================= -->
+        <section class="products-section" id="products">
+            <div class="products-panel">
+
+                <header class="products-head">
+                    <div class="products-head__title">
+                        <h2 class="products-title">New Arrivals</h2>
+                        <span class="products-divider" aria-hidden="true"></span>
+                    </div>
+                    <a href="products.html" class="products-viewall">view all &rarr;</a>
+                </header>
+
+                <div class="products-carousel">
+                    <ul class="products-grid" tabindex="0" aria-label="New arrivals">
+                        <li class="product-card">
+                            <a href="product.html?id=mourning-rose-blouse" class="product-link"> 
+                                <div class="product-media"><img src="assets/top-1.svg" alt="Black and wine velvet blouse with lace sleeves" loading="lazy"></div>
+                                <h3 class="product-name">Mourning Rose Blouse</h3>
+                                <span class="product-more">Learn more</span>
+                            </a>
+                        </li>
+                        <li class="product-card">
+                            <a href="product.html?id=rosary-platform-heels" class="product-link">
+                                <div class="product-media"><img src="assets/shoes-1.svg" alt="Burgundy velvet platform heels" loading="lazy"></div>
+                                <h3 class="product-name">Rosary Platform Heels</h3>
+                                <span class="product-more">Learn more</span>
+                            </a>
+                        </li>
+                        <li class="product-card">
+                            <a href="product.html?id=skull-buckle-boots" class="product-link">
+                                <div class="product-media"><img src="assets/shoes-3.svg" alt="Black skull-buckle boots" loading="lazy"></div>
+                                <h3 class="product-name">Skull Buckle Boots</h3>
+                                <span class="product-more">Learn more</span>
+                            </a>
+                        </li>
+                        <li class="product-card">
+                            <a href="product.html?id=vesper-velvet-jacket" class="product-link">
+                                <div class="product-media"><img src="assets/top-3.svg" alt="Red velvet jacket with lace cuffs" loading="lazy"></div>
+                                <h3 class="product-name">Vesper Velvet Jacket</h3>
+                                <span class="product-more">Learn more</span>
+                            </a>
+                        </li>
+                        <li class="product-card">
+                            <a href="product.html?id=crimson-lace-boots" class="product-link"> 
+                                <div class="product-media"><img src="assets/shoes-2.svg" alt="Red lace ankle boots" loading="lazy"></div>
+                                <h3 class="product-name">Crimson Lace Boots</h3>
+                                <span class="product-more">Learn more</span>
+                            </a>
+                        </li>
+                        <li class="product-card">
+                            <a href="product.html?id=lace-sleeve-velvet-top" class="product-link">
+                                <div class="product-media"><img src="assets/top-2.svg" alt="Wine velvet top with lace sleeves" loading="lazy"></div>
+                                <h3 class="product-name">Lace Sleeve Velvet Top</h3>
+                                <span class="product-more">Learn more</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="products-nav">
+                        <button class="products-nav__btn products-nav__btn--prev" type="button" aria-label="Previous products">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <div class="products-nav__dots" role="tablist" aria-label="Product pages"></div>
+                        <button class="products-nav__btn products-nav__btn--next" type="button" aria-label="Next products">
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================= GALLERY ======================= -->
+        <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+            <div class="gallery-sticky">
+                <h2 class="section-title" id="gallery-title">Gallery</h2>
+
+                <div class="gallery-strip" id="gallery-strip">
+
+                    <div class="gallery-room">
+                        <div class="room-ceiling"></div>
+                        <div class="room-wall-left"></div>
+
+                        <div class="room-wall-back">
+                            <div class="wall-frame frame-left">
+                                <div class="frame-window"><img src="assets/rectangle-1.jpg" alt="White roses in warm evening light"></div>
+                                <img class="frame-border" src="assets/frame.png" alt="">
+                            </div>
+
+                            <div class="wall-frame frame-top">
+                                <div class="frame-window"><img src="assets/diamond-1.jpg" alt="Hand with a silver spider ring and black lace"></div>
+                                <img class="frame-border" src="assets/frame.png" alt="">
+                            </div>
+
+                            <div class="wall-frame frame-bottom">
+                                <div class="frame-window"><img src="assets/diamond-2.jpg" alt="Fishnet stockings and dagger heels among red roses"></div>
+                                <img class="frame-border" src="assets/frame.png" alt="">
+                            </div>
+
+                            <div class="wall-frame frame-right">
+                                <div class="frame-window"><img src="assets/rectangle-3.jpg" alt="A red rose, pearls and an ornate dagger on velvet"></div>
+                                <img class="frame-border" src="assets/frame.png" alt="">
+                            </div>
+                        </div>
+
+                        <div class="room-wall-right"></div>
+                        <div class="room-floor"></div>
+
+                        <svg class="room-lines" viewBox="0 0 890 415" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 0 L151 50 M890 0 L739 50 M0 415 L151 344 M890 415 L739 344" />
+                        </svg>
+
+                        <!-- candle light layers -->
+                        <div class="room-dim" aria-hidden="true"></div>
+                        <div class="room-glow" aria-hidden="true"></div>
+
+                        <p class="room-hint">Drag the candles to light the frames</p>
+
+                        <!-- candles -->
+                        <div class="candle candle--left" role="button" tabindex="0" aria-label="Left candle: drag to light up the frames">
+                            <span class="candle__flame"></span>
+                            <span class="candle__wax"></span>
+                            <svg class="candle__sconce" viewBox="0 0 60 50" aria-hidden="true">
+                                <path d="M4 3 H56 L46 14 H14 Z" />
+                                <path d="M30 14 V24" fill="none" />
+                                <path d="M30 24 C30 36 14 34 14 43 C14 48 22 48 22 44" fill="none" />
+                                <path d="M30 24 C30 36 46 34 46 43 C46 48 38 48 38 44" fill="none" />
+                            </svg>
+                        </div>
+
+                        <div class="candle candle--right" role="button" tabindex="0" aria-label="Right candle: drag to light up the frames">
+                            <span class="candle__flame"></span>
+                            <span class="candle__wax"></span>
+                            <svg class="candle__sconce" viewBox="0 0 60 50" aria-hidden="true">
+                                <path d="M4 3 H56 L46 14 H14 Z" />
+                                <path d="M30 14 V24" fill="none" />
+                                <path d="M30 24 C30 36 14 34 14 43 C14 48 22 48 22 44" fill="none" />
+                                <path d="M30 24 C30 36 46 34 46 43 C46 48 38 48 38 44" fill="none" />
+                            </svg>
+                        </div>
+                    </div><!-- /gallery-room -->
+
+                    <div class="gallery-panel">
+                        <figure class="gallery-item"><img src="assets/pose-1.svg" alt="Gallery picture 1" loading="lazy"></figure>
+                        <figure class="gallery-item"><img src="assets/pose-2.svg" alt="Gallery picture 2" loading="lazy"></figure>
+                        <figure class="gallery-item"><img src="assets/pose-3.svg" alt="Gallery picture 3" loading="lazy"></figure>
+                        <figure class="gallery-item"><img src="assets/pose-4.svg" alt="Gallery picture 4" loading="lazy"></figure>
+                        <figure class="gallery-item"><img src="assets/pose-5.svg" alt="Gallery picture 5" loading="lazy"></figure>
+                        <figure class="gallery-item"><img src="assets/pose-6.svg" alt="Gallery picture 6" loading="lazy"></figure>
+                        <figure class="gallery-item"><img src="assets/pose-7.svg" alt="Gallery picture 7" loading="lazy"></figure>
+                        <figure class="gallery-item"><img src="assets/pose-8.svg" alt="Gallery picture 8" loading="lazy"></figure>
+                        <figure class="gallery-item"><img src="assets/pose-9.svg" alt="Gallery picture 9" loading="lazy"></figure>
+                    </div>
+
+                </div><!-- /gallery-strip -->
+
+                <div class="gallery-controls">
+                    <div class="gallery-progress"><span id="gallery-progress-bar"></span></div>
+                    <button class="carousel-arrow" id="gallery-prev" type="button" aria-label="Previous">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="carousel-arrow" id="gallery-next" type="button" aria-label="Next">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= REVIEWS ======================= -->
+        <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
+            <div class="section-content">
+
+                <header class="reviews-head">
+                    <div>
+                        <p class="reviews-label">Our Reviews</p>
+                        <h2 class="reviews-title" id="reviews-title">What Our Customers Say</h2>
+                    </div>
+
+                    <div class="reviews-arrows">
+                        <button class="reviews-arrow reviews-arrow--prev" type="button" aria-label="Previous reviews">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <button class="reviews-arrow reviews-arrow--next" type="button" aria-label="Next reviews">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <ul class="reviews-track" tabindex="0" aria-label="Customer reviews">
+
+                    <li class="review-card">
+                        <div class="review-top">
+                            <span class="review-avatar" aria-hidden="true">MR</span>
+                            <span class="review-product">Nocturne Dress</span>
+                        </div>
+                        <blockquote class="review-text">
+                            The Nocturne Dress fits perfectly and the lace is even better in person.
+                            I wore it to a gig and got compliments all night.
+                        </blockquote>
+                        <div class="review-foot">
+                            <p class="review-name">Maria R.</p>
+                            <div class="review-stars" role="img" aria-label="5 out of 5 stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="review-card">
+                        <div class="review-top">
+                            <span class="review-avatar" aria-hidden="true">JD</span>
+                            <span class="review-product">Crimson Veil Cape</span>
+                        </div>
+                        <blockquote class="review-text">
+                            The cape is heavy and warm and looks amazing. Shipping was quick and
+                            the packaging was beautiful.
+                        </blockquote>
+                        <div class="review-foot">
+                            <p class="review-name">Jon D.</p>
+                            <div class="review-stars" role="img" aria-label="5 out of 5 stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="review-card">
+                        <div class="review-top">
+                            <span class="review-avatar" aria-hidden="true">AL</span>
+                            <span class="review-product">Vesper Platform Boots</span>
+                        </div>
+                        <blockquote class="review-text">
+                            Great quality boots and comfortable for dancing. They run a little
+                            small, so I'd size up.
+                        </blockquote>
+                        <div class="review-foot">
+                            <p class="review-name">Ana L.</p>
+                            <div class="review-stars" role="img" aria-label="4 out of 5 stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- placeholder reviews: replace with real ones -->
+                    <li class="review-card">
+                        <div class="review-top">
+                            <span class="review-avatar" aria-hidden="true">SK</span>
+                            <span class="review-product">Mourning Rose Blouse</span>
+                        </div>
+                        <blockquote class="review-text">
+                            The velvet feels so luxurious and the sleeves are dramatic in the best
+                            way. It's already my favourite piece.
+                        </blockquote>
+                        <div class="review-foot">
+                            <p class="review-name">Sam K.</p>
+                            <div class="review-stars" role="img" aria-label="5 out of 5 stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="review-card">
+                        <div class="review-top">
+                            <span class="review-avatar" aria-hidden="true">LP</span>
+                            <span class="review-product">Skull Buckle Boots</span>
+                        </div>
+                        <blockquote class="review-text">
+                            Sturdy, stylish and surprisingly easy to break in. Worth every peso.
+                        </blockquote>
+                        <div class="review-foot">
+                            <p class="review-name">Lia P.</p>
+                            <div class="review-stars" role="img" aria-label="5 out of 5 stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="review-card">
+                        <div class="review-top">
+                            <span class="review-avatar" aria-hidden="true">TV</span>
+                            <span class="review-product">Vesper Velvet Jacket</span>
+                        </div>
+                        <blockquote class="review-text">
+                            The colour is a deep wine red and the lace cuffs are gorgeous. Sizing
+                            was true to the chart.
+                        </blockquote>
+                        <div class="review-foot">
+                            <p class="review-name">Tess V.</p>
+                            <div class="review-stars" role="img" aria-label="4 out of 5 stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
+
+</main>
+
+    <!-- ======================= FOOTER ======================= -->
+    <footer class="site-footer" id="contact">
+            <div class="site-footer__inner">
+
+            <a class="logo" href="home.html" aria-label="Draven, home">Draven</a>
+
+            <nav class="footer-col" aria-labelledby="footer-about">
+                <h2 class="footer-col__title" id="footer-about">About us</h2>
+                <ul class="footer-col__list">
+                <li><a href="#">Our Story</a></li>
+                <li><a href="#">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer-col" aria-labelledby="footer-socials">
+                <h2 class="footer-col__title" id="footer-socials">Socials</h2>
+                <ul class="footer-col__list">
+                <li>
+                    <a href="#">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4.2" />
+                        <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    Instagram
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="10" fill="currentColor" />
+                        <path d="M13.2 21v-7h2.4l.4-2.8h-2.8V9.6c0-.8.3-1.4 1.4-1.4H16V5.7c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2h-2.4V14h2.4v7z" fill="#361319" />
+                    </svg>
+                    Facebook
+                    </a>
+                </li>
+                </ul>
+            </nav>
+
+            <nav class="footer-col" aria-labelledby="footer-privacy">
+                <h2 class="footer-col__title" id="footer-privacy">Privacy</h2>
+                <ul class="footer-col__list">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </nav>
+
+            </div>
+
+            <p class="legal legal--bar">&copy; Draven 2026</p>
+
+            <img class="cobweb cobweb--left" src="assets/cobweb.svg" alt="" width="85" height="85" aria-hidden="true">
+        </footer>
+
+    <!-- catalog.js first: it holds the product data the other scripts read -->
+    <script src="js/catalog.js"></script>
+    <script src="js/base.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/search-panel.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
