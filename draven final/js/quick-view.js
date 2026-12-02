@@ -30,7 +30,7 @@
         <input type="radio" name="color" value="black" checked hidden>
         <div class="quick-view__actions">
           <button class="btn btn--primary btn--block" type="button" data-add-to-cart>Add to cart</button>
-          <a class="btn btn--block" href="product.html" data-quick-view-full>View full details</a>
+          <a class="btn btn--block" href="product-details.html" data-quick-view-full>View full details</a>
         </div>
         <p class="cart-feedback" data-cart-feedback role="status" aria-live="polite"></p>
       </section>
@@ -80,7 +80,7 @@
     const selectedColor = product.color || "black";
     colorInput.value = selectedColor;
     colorInput.checked = true;
-    fullDetails.href = `product.html?id=${encodeURIComponent(product.id)}`;
+    fullDetails.href = `product-details.html?id=${encodeURIComponent(product.id)}`;
     const feedback = dialog.querySelector("[data-cart-feedback]");
     feedback.textContent = "";
     feedback.classList.remove("is-visible");
@@ -105,7 +105,7 @@
     if (event.target.closest("[data-quick-view-full]")) {
       const size = dialog.querySelector('input[name="size"]:checked')?.value || "one size";
       const color = dialog.querySelector('input[name="color"]:checked')?.value || "black";
-      fullDetails.href = `product.html?${new URLSearchParams({ id: dialog.dataset.productId, size, color })}`;
+      fullDetails.href = `product-details.html?${new URLSearchParams({ id: dialog.dataset.productId, size, color })}`;
     }
   });
 })();

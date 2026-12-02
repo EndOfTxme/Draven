@@ -19,7 +19,7 @@
 
     grid.innerHTML = items.map((p) => `
       <li class="catalog-card">
-        <a href="product.html?id=${encodeURIComponent(p.id)}" data-quick-view data-product-id="${p.id}">
+        <a href="product-details.html?id=${encodeURIComponent(p.id)}" data-quick-view data-product-id="${p.id}">
           <div class="catalog-card__media">
             ${p.images[0] ? `<img src="${p.images[0]}" alt="${p.name}" loading="lazy">` : ''}
           </div>

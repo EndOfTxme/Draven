@@ -1,4 +1,4 @@
-/* Fills product.html with the product picked by ?id=... in the URL.
+/* Fills product-details.html with the product picked by ?id=... in the URL.
    Data comes from window.DRAVEN_PRODUCTS (js/catalog.js).
    Optional ?size=m&color=black in the URL pre-selects those options. */
 (() => {
@@ -80,7 +80,7 @@
     if (picks.length) {
       relatedTrack.innerHTML = picks.map((x, i) => `
         <li class="carousel__item" id="related-item-${i + 1}">
-          <a class="related__card" href="product.html?id=${esc(x.id)}">
+          <a class="related__card" href="product-details.html?id=${esc(x.id)}">
             <div class="tile tile--filled">
               <svg class="arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arch-tall" /></svg>
               <img src="${esc(x.images[0])}" alt="${esc(x.name)}" loading="lazy">

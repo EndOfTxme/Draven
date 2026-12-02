@@ -46,7 +46,7 @@
         <div class="search-panel__results" aria-live="polite" hidden>
           <h3 class="search-panel__result-heading">Results</h3>
           ${products.map((p) => `
-          <a class="search-result" href="product.html?id=${esc(p.id)}" data-category="${esc(p.category)}" data-search="${esc((p.name + " " + p.category + " " + p.description).toLowerCase())}">
+          <a class="search-result" href="product-details.html?id=${esc(p.id)}" data-category="${esc(p.category)}" data-search="${esc((p.name + " " + p.category + " " + p.description).toLowerCase())}">
             <span class="search-result__image" aria-hidden="true">${p.images[0] ? `<img src="${esc(p.images[0])}" alt="" style="width:100%;height:100%;object-fit:contain">` : ""}</span>
             <span><strong>${esc(p.name)}</strong><small>${esc(label(p.category))} · ${peso(p.price)}</small></span>
           </a>`).join("")}
