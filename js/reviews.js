@@ -130,12 +130,7 @@
 
     const actions = document.createElement("div");
     actions.className = "review__actions";
-    if (review.isSample) {
-      const sampleLabel = document.createElement("span");
-      sampleLabel.className = "review__sample-label";
-      sampleLabel.textContent = "Sample review";
-      actions.append(sampleLabel);
-    } else {
+    if (!review.isSample) {
       const date = document.createElement("time");
       date.className = "review__date";
       const timestamp = Date.parse(review.createdAt);
